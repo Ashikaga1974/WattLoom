@@ -153,8 +153,19 @@ export default function SegmentDetailPage() {
                 </tr>
               </thead>
               <tbody>
-                {rankedEfforts.map((e, i) => (
-                  <tr key={e.id} className="border-b border-border last:border-0 hover:bg-muted/40 transition-colors">
+                {rankedEfforts.map((e, i) => {
+                  // Efforts aus dem laufenden Kalenderjahr leicht rot hervorheben
+                  // ('Z' anhängen, da DB-Datumswerte UTC ohne Suffix sind – siehe format.ts)
+                  const isCurrentYear = e.activity_date
+                    ? new Date(`${e.activity_date}Z`).getFullYear() === new Date().getFullYear()
+                    : false;
+                  return (
+                  <tr
+                    key={e.id}
+                    className={`border-b border-border last:border-0 transition-colors ${
+                      isCurrentYear ? 'bg-red-500/5 hover:bg-red-500/10' : 'hover:bg-muted/40'
+                    }`}
+                  >
                     <td className="px-4 py-3 tabular-nums text-muted-foreground">{i + 1}.</td>
                     <td className="px-4 py-3">
                       <Link to={`/activities/${e.activity_id}`} className="text-foreground hover:text-primary-strong transition-colors">
@@ -167,7 +178,8 @@ export default function SegmentDetailPage() {
                     <td className="px-4 py-3 text-right tabular-nums">{e.avg_hr != null ? Math.round(e.avg_hr) : '–'}</td>
                     <td className="px-4 py-3 text-right tabular-nums">{e.avg_power_w != null ? `${Math.round(e.avg_power_w)} W` : '–'}</td>
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
           )}
