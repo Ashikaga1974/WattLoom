@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.4.0 – 2026-12-09
+
+- Segment details: efforts from the current year are highlighted in the efforts table
+- Analytics pages (best efforts, heatmap, zone distribution) load instantly after startup and imports – the cache is now warmed in the background
+
 ## v1.3.1 – 2026-10-18
 
 Add temperature profile chart to activity detail page
