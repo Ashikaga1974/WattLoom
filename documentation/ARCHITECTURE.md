@@ -13,7 +13,8 @@ FastAPI (single uvicorn process)
    ├── api/            REST endpoints (activities, analytics, bikes, segments, import, …)
    ├── importer/       Strava ZIP + single FIT/TCX/GPX import, power estimation
    ├── weather.py      Open-Meteo archive API (on demand, after import)
-   └── cache.py        in-process cache for expensive analytics (invalidated on data changes)
+   ├── cache.py        in-process cache for expensive analytics (invalidated on data changes)
+   └── cache_warmup.py background warmup of that cache on startup and after every invalidation
    │
    ▼
 SQLite  (data/mybiking.db)
@@ -35,7 +36,8 @@ WattLoom/
 │   ├── database.py          # SQLite schema, init_db() with additive migrations
 │   ├── paths.py             # data/resource paths for dev, Docker (WATTLOOM_DATA_DIR) and frozen build
 │   ├── demo_mode.py         # demo mode: switches db_connection() to a freshly generated data/demo.db
-│   ├── cache.py             # minimal in-process cache (get_or_set / invalidate)
+│   ├── cache.py             # minimal thread-safe in-process cache (get_or_set / invalidate, generation guard)
+│   ├── cache_warmup.py      # warms best_by_distance/heatmap/zone_distribution in a daemon thread (started via lifespan)
 │   ├── utils.py             # haversine_km/m, path_match_fraction, MS_TO_KMH
 │   ├── pr_detection.py      # best-effort snapshot diff before/after import → pr_events
 │   ├── segment_matching.py  # matches custom segments against activity tracks

@@ -1,4 +1,5 @@
 import logging
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
@@ -7,7 +8,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from backend.api import activities, tracks, bikes, heatmap, analytics, settings, importer, zones, weather, purchases, storage_locations, translations, system, segments
-from backend import demo_mode
+from backend import cache_warmup, demo_mode
 from backend.database import db_connection, init_db
 from backend.paths import FRONTEND_DIST_DIR, LOG_FILE, MEDIA_DIR
 from backend.utils import is_path_under
@@ -23,7 +24,17 @@ logging.basicConfig(
     ],
 )
 
-app = FastAPI(title="WattLoom Cycling API", version="1.3.1")
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    """Startet den Cache-Warmup erst im Lifespan statt beim Modul-Import: Tests importieren
+    `app`, ohne den Server hochzufahren, und sollen keine Hintergrund-Threads auslösen."""
+    cache_warmup.enable()
+    yield
+    cache_warmup.disable()
+
+
+app = FastAPI(title="WattLoom Cycling API", version="1.3.1", lifespan=lifespan)
 # Swagger/ReDoc/OpenAPI-Schema werden direkt im Browser aufgerufen – der SPA-Navigations-
 # Fallback weiter unten darf sie nicht auf index.html umbiegen.
 _API_DOCS_PATHS = tuple(p for p in (app.docs_url, app.redoc_url, app.openapi_url) if p)
