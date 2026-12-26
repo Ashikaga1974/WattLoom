@@ -7,7 +7,7 @@
 Analyze your complete Strava history locally – without Strava API access, without cloud upload.
 Just download the ZIP export, import it, done.
 
-![Demo](res/demo.gif)
+![Demo](res/demo.en.gif)
 
 ⭐ **Features**
 📊 Training analytics · 🚴 Bike management · 🌦 Weather & performance · 🏆 PRs & best efforts ·
@@ -55,19 +55,19 @@ analysis for every ride, both free.
 
 <table>
   <tr>
-    <td width="50%"><a href="documentation/screenshots/dashboard.png"><img src="documentation/screenshots/dashboard.png" alt="Dashboard"></a><br><sub>Dashboard</sub></td>
-    <td width="50%"><a href="documentation/screenshots/activitieslist.png"><img src="documentation/screenshots/activitieslist.png" alt="Activity list"></a><br><sub>Activity list</sub></td>
+    <td width="50%"><a href="documentation/screenshots/en/dashboard.png"><img src="documentation/screenshots/en/dashboard.png" alt="Dashboard"></a><br><sub>Dashboard</sub></td>
+    <td width="50%"><a href="documentation/screenshots/en/activitieslist.png"><img src="documentation/screenshots/en/activitieslist.png" alt="Activity list"></a><br><sub>Activity list</sub></td>
   </tr>
   <tr>
-    <td width="50%"><a href="documentation/screenshots/activitiesdetails.png"><img src="documentation/screenshots/activitiesdetails.png" alt="Activity detail with speed-colored map"></a><br><sub>Activity detail with speed-colored map</sub></td>
-    <td width="50%"><a href="documentation/screenshots/form.png"><img src="documentation/screenshots/form.png" alt="Form & fitness (PMC)"></a><br><sub>Form & fitness (PMC)</sub></td>
+    <td width="50%"><a href="documentation/screenshots/en/activitiesdetails.png"><img src="documentation/screenshots/en/activitiesdetails.png" alt="Activity detail with speed-colored map"></a><br><sub>Activity detail with speed-colored map</sub></td>
+    <td width="50%"><a href="documentation/screenshots/en/form.png"><img src="documentation/screenshots/en/form.png" alt="Form & fitness (PMC)"></a><br><sub>Form & fitness (PMC)</sub></td>
   </tr>
   <tr>
-    <td width="50%"><a href="documentation/screenshots/segments.png"><img src="documentation/screenshots/segments.png" alt="Custom segment with all efforts"></a><br><sub>Custom segment with all efforts</sub></td>
-    <td width="50%"><a href="documentation/screenshots/weather.png"><img src="documentation/screenshots/weather.png" alt="Weather & performance"></a><br><sub>Weather & performance</sub></td>
+    <td width="50%"><a href="documentation/screenshots/en/segments.png"><img src="documentation/screenshots/en/segments.png" alt="Custom segment with all efforts"></a><br><sub>Custom segment with all efforts</sub></td>
+    <td width="50%"><a href="documentation/screenshots/en/weather.png"><img src="documentation/screenshots/en/weather.png" alt="Weather & performance"></a><br><sub>Weather & performance</sub></td>
   </tr>
   <tr>
-    <td width="50%"><a href="documentation/screenshots/bikes.png"><img src="documentation/screenshots/bikes.png" alt="Bikes & component wear"></a><br><sub>Bikes & component wear</sub></td>
+    <td width="50%"><a href="documentation/screenshots/en/bikes.png"><img src="documentation/screenshots/en/bikes.png" alt="Bikes & component wear"></a><br><sub>Bikes & component wear</sub></td>
   </tr>
 </table>
 
