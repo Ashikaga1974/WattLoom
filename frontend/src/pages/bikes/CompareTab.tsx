@@ -48,7 +48,7 @@ export function CompareTab() {
   useEffect(() => {
     api.bikeCompare()
       .then(setData)
-      .catch(e => setError(e instanceof Error ? e.message : t('common:genericError')))
+      .catch(e => setError(e instanceof Error ? e.message : t('common.genericError')))
       .finally(() => setLoading(false));
   }, []);
 

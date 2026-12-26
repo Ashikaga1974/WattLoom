@@ -37,7 +37,7 @@ export function OverviewTab() {
   useEffect(() => {
     api.bikes()
       .then(setBikes)
-      .catch(e => setError(e instanceof Error ? e.message : t('common:genericError')))
+      .catch(e => setError(e instanceof Error ? e.message : t('common.genericError')))
       .finally(() => setLoadedKey(refreshKey));
     api.listPurchases().then(setStockItems).catch(() => {});
   }, [refreshKey]);

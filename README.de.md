@@ -87,7 +87,7 @@ Wetteranalyse für jede Fahrt, beides kostenlos.
 | **Bikes** | Verschleiß je Komponente, Wartungsliste, Teilelager, Unterhaltskosten pro 100 km, Bike-Vergleich |
 | **Übersichten** | „Was hat sich verändert?“-Vergleich der letzten 30/90/365 Tage, Jahresfortschritt mit Prognose, Jahresvergleich, Kalender, Werktag vs. Wochenende, Kalorien, „Wrapped"-Jahresrückblick |
 | **Import** | Strava-ZIP-Export plus einzelne FIT/TCX/GPX-Dateien (z. B. direkt von der Uhr) |
-| **Sonstiges** | Optionale Betablocker-HF-Korrektur, Oberfläche auf Deutsch/Englisch, 5 Themes |
+| **Sonstiges** | Optionale Betablocker-HF-Korrektur, Oberfläche auf Deutsch/Englisch, helles/dunkles Design |
 
 Wie jeder Wert berechnet wird – und welche Werte Schätzungen sind – steht in
 [CALCULATIONS.md](documentation/CALCULATIONS.md) (Englisch).
@@ -136,8 +136,8 @@ Python ≥ 3.11 und Node.js ≥ 20 – siehe [DEVELOPMENT.md](documentation/DEVE
 
 1. Strava → Einstellungen → Mein Konto → Meine Daten herunterladen → ZIP herunterladen.
 2. ZIP in den Ordner `download/` legen (bei Docker/Windows siehe oben).
-3. Beim ersten Start führt ein Einrichtungsassistent durch den Import. Spätere Importe und
-   einzelne FIT/TCX/GPX-Dateien gibt es auf der Seite **Import**.
+3. Beim ersten Start fragt ein Einrichtungsassistent Profil und erstes Rad ab. Danach die ZIP auf
+   der Seite **Import** einlesen. Dort lassen sich auch einzelne FIT/TCX/GPX-Dateien importieren.
 
 **Testen ohne Strava-Export:** Möchtest du WattLoom ausprobieren, ohne eigene Daten zu importieren? Schalte unter **Einstellungen → Demo-Modus** auf einen realistischen Beispieldatensatz um. Deine eigenen Daten bleiben unberührt und sind nach dem Ausschalten wieder da.
 

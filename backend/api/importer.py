@@ -524,8 +524,8 @@ def reset_db():
     """Löscht Aktivitäten/Tracks/Laps, behält config, bikes und bike_components.
     bikes bleiben erhalten (nicht nur bike_components), da bike_components.bike_id
     per FOREIGN KEY darauf verweist – ein vorheriges DELETE FROM bikes brach hier mit
-    IntegrityError ab, sobald noch Komponenten verbaut waren. Ein Re-Import überschreibt
-    bestehende bikes-Zeilen ohnehin per INSERT OR REPLACE (siehe pipeline.py).
+    IntegrityError ab, sobald noch Komponenten verbaut waren. Ein Re-Import aktualisiert
+    bestehende bikes-Zeilen, Name, Foto und Status bleiben (siehe import_csv.py).
     Sichert die DB vorher nach data/backups/ – einziges Sicherheitsnetz gegen
     Fehlbedienung, da der tägliche systemd-Autostart-Job nicht direkt vor einem
     Reset läuft."""

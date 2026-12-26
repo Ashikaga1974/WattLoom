@@ -197,9 +197,9 @@
     "mapSpeed": {
       "bucketsLabel": "Farbstufen",
       "bucketsSuffix": "gleichmäßige Buckets zwischen Mindest- und Höchstgeschwindigkeit",
-      "colorModelFormula": "HSL(240 − t·240, 80%, 55%) mit t = (v − v_min) / (v_max − v_min)",
+      "colorModelFormula": "HSL(120 − t·120, 90%, 50%) mit t = (v − v_min) / (v_max − v_min)",
       "colorModelLabel": "Farbmodell",
-      "intro": "Die Route wird in Segmente gleicher Farbe aufgeteilt. Langsam = Blau, schnell = Rot.",
+      "intro": "Die Route wird in Segmente gleicher Farbe aufgeteilt. Langsam = Grün, schnell = Rot.",
       "minMaxLabel": "Min/Max-Basis",
       "minMaxValue": "Alle Punkte mit Geschwindigkeit > 0 km/h (Stillstand wird ignoriert)",
       "sectionTitle": "Aktivitätskarte – Geschwindigkeitsfärbung",
@@ -397,19 +397,22 @@
       }
     },
     "componentRow": {
+      "actionFailed": "Aktion fehlgeschlagen",
       "chainMaintenanceDue": "Pflege fällig!",
       "confirm": "Bestätigen",
       "confirmAndStock": "Bestätigen + ins Lager",
+      "confirmDeleteQuestion": "Teil endgültig löschen? Es gilt dann als entsorgt.",
+      "confirmDeleteYes": "Ja, löschen",
       "deleteButtonTitle": "Komponente entfernen",
       "editTitle": "Komponente bearbeiten",
       "estimatedDate": "ca. {{date}}",
       "kmRiddenLabel": "Gelaufene km",
+      "lastMaintained": "zuletzt {{date}}",
       "linkButton": "Verknüpfen",
       "linkButtonTitle": "Noch verbaute Komponente nachträglich einem Einkauf zuordnen (bleibt verbaut)",
       "linkDescReturned": "Ordnet die ausgebaute Komponente einem Einkauf zu und legt sie ins Lager zurück.",
       "linkDescStillInstalled": "Ordnet diese aktuell verbaute Komponente nachträglich einem Einkauf zu – sie bleibt verbaut.",
       "linkedPurchaseTitle": "Verknüpfter Lagerartikel",
-      "lastMaintained": "zuletzt {{date}}",
       "maintenanceButton": "Gepflegt",
       "maintenanceButtonTitle": "Kette als gereinigt/geölt markieren",
       "maintenanceDateLabel": "Datum",
@@ -427,8 +430,7 @@
       "toStockButtonTitle": "Nachträglich einem Lagerartikel zuordnen und zurücklegen",
       "uninstallButton": "Ausbauen",
       "uninstallButtonTitle": "Komponente ausbauen und ggf. ins Lager zurücklegen",
-      "uninstalledAfter": "ausgebaut nach {{km}} km",
-      "actionFailed": "Aktion fehlgeschlagen"
+      "uninstalledAfter": "ausgebaut nach {{km}} km"
     },
     "deleted": {
       "empty": "Noch keine Komponenten gelöscht.",
@@ -894,6 +896,7 @@
       "title": "Trainingsform heute"
     },
     "wear": {
+      "maintenanceDue": "Kettenpflege fällig",
       "title": "Verschleiß-Warnung"
     }
   },
@@ -1477,9 +1480,12 @@
       "bezierLabel": "Kurvenglättung",
       "bucketsHint": "Farbstufen auf der Aktivitätskarte (5–40)",
       "bucketsLabel": "Geschwindigkeits-Farbstufen",
+      "chainMaintenanceKmHint": "Nach so vielen km seit der letzten Pflege gilt die Kette als reinigungs-/ölbedürftig",
+      "chainMaintenanceKmLabel": "Ketten-Pflegeintervall",
       "errors": {
         "bezierRange": "Kurvenglättung: 0.0 – 0.5",
         "bucketsRange": "Farbstufen: 5 – 40",
+        "chainMaintenanceKmRange": "Ketten-Pflegeintervall: 50 – 1000 km",
         "simplifyRange": "Track-Toleranz: 1 – 20 m",
         "sparklineRange": "Sparkline-Wochen: 4 – 16",
         "wearPctRange": "Verschleiß-Warnschwelle: 50 – 100 %"
@@ -1563,10 +1569,7 @@
       "title": "Herzfrequenz-Korrektur"
     },
     "import": {
-      "confirmTextAfterStrong": ", dann importieren.",
-      "confirmTextBeforeStrong": "Zuerst",
-      "confirmTextIntro": "Ein erneuter Import dupliziert Track-Punkte, Laps und Streckenvergleiche.",
-      "confirmTextStrong": "Datenbank zurücksetzen",
+      "confirmTextIntro": "Bereits importierte Fahrten werden neu eingelesen und nicht doppelt angelegt. Gelöschte Strava-Fahrten kommen zurück, wenn sie im Export stehen.",
       "confirmTitle": "⚠ Datenbank enthält bereits Aktivitäten",
       "done": "Abgeschlossen",
       "error": "Fehler beim Import",
@@ -1637,13 +1640,13 @@
     "reset": {
       "backupSavedPrefix": "Backup vorher gesichert:",
       "clearButton": "Datenbank leeren",
-      "confirmText": "Alle importierten Daten werden unwiderruflich gelöscht. Wirklich fortfahren?",
+      "confirmText": "Alle Fahrten aus dem ZIP-Import und alle anderen Sportarten werden gelöscht. Wirklich fortfahren?",
       "confirmYes": "Ja, jetzt leeren",
       "deleting": "Lösche…",
       "done": "Datenbank wurde geleert.",
       "genericError": "Fehler beim Zurücksetzen",
       "genericFailure": "Fehler",
-      "subtitle": "Löscht alle Aktivitäten, Tracks, Laps und Bikes – persönliche Einstellungen bleiben erhalten.",
+      "subtitle": "Löscht alle Fahrten aus dem ZIP-Import und alle anderen Sportarten. Einzeln importierte Fahrten, Bikes und Einstellungen bleiben erhalten.",
       "title": "Datenbank zurücksetzen"
     },
     "tabs": {
@@ -1671,6 +1674,7 @@
       "hours": "h",
       "hoursPerWeek": "h / Woche",
       "kg": "kg",
+      "km": "km",
       "kmPerYear": "km / Jahr",
       "kmh": "km/h",
       "m": "m",

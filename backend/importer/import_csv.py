@@ -41,9 +41,15 @@ def import_bikes(zf: zipfile.ZipFile) -> dict[str, str]:
                 # ID = normierter Name (lowercase, Leerzeichen→underscore)
                 bike_id = name.lower().replace(" ", "_")
                 name_to_id[name] = bike_id
+                # Name, Foto und Status pflegt der Nutzer in der App – ein Reimport darf sie nicht zurücksetzen
                 conn.execute("""
-                    INSERT OR REPLACE INTO bikes (id, name, brand, model, description, distance_m, retired)
+                    INSERT INTO bikes (id, name, brand, model, description, distance_m, retired)
                     VALUES (?, ?, ?, ?, ?, ?, ?)
+                    ON CONFLICT(id) DO UPDATE SET
+                        brand = excluded.brand,
+                        model = excluded.model,
+                        description = excluded.description,
+                        distance_m = excluded.distance_m
                 """, (
                     bike_id,
                     name,

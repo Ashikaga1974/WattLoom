@@ -298,8 +298,8 @@ def get_wrapped(year: int = None, tz_offset: int = Query(None, ge=-14, le=14)):
                     COUNT(*) AS rides,
                     SUM(distance_m) / 1000.0 AS distance_km,
                     SUM(moving_time_s) / 3600.0 AS moving_hours,
-                    SUM(elevation_gain_m or 0) AS elevation_m,
-                    SUM(calories or 0) AS calories
+                    SUM(COALESCE(elevation_gain_m, 0)) AS elevation_m,
+                    SUM(COALESCE(calories, 0)) AS calories
                 FROM activities
                 WHERE activity_type IN ({placeholders})
                   AND CAST(strftime('%Y', start_date_local) AS INTEGER) = ?

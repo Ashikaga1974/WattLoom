@@ -19,7 +19,7 @@ export function AddBikeForm({ onAdded }: { onAdded: () => void }) {
       setOpen(false);
       onAdded();
     } catch (e) {
-      setError(e instanceof Error ? e.message : t('common:genericError'));
+      setError(e instanceof Error ? e.message : t('common.genericError'));
     } finally {
       setBusy(false);
     }

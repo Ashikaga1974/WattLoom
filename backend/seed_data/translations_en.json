@@ -197,9 +197,9 @@
     "mapSpeed": {
       "bucketsLabel": "Color steps",
       "bucketsSuffix": "even buckets between minimum and maximum speed",
-      "colorModelFormula": "HSL(240 − t·240, 80%, 55%) with t = (v − v_min) / (v_max − v_min)",
+      "colorModelFormula": "HSL(120 − t·120, 90%, 50%) with t = (v − v_min) / (v_max − v_min)",
       "colorModelLabel": "Color model",
-      "intro": "The route is split into segments of equal color. Slow = blue, fast = red.",
+      "intro": "The route is split into segments of equal color. Slow = green, fast = red.",
       "minMaxLabel": "Min/max basis",
       "minMaxValue": "All points with speed > 0 km/h (standstill is ignored)",
       "sectionTitle": "Activity map – speed coloring",
@@ -397,19 +397,22 @@
       }
     },
     "componentRow": {
+      "actionFailed": "Action failed",
       "chainMaintenanceDue": "Maintenance due!",
       "confirm": "Confirm",
       "confirmAndStock": "Confirm + return to stock",
+      "confirmDeleteQuestion": "Permanently delete this part? It will then count as disposed of.",
+      "confirmDeleteYes": "Yes, delete",
       "deleteButtonTitle": "Remove component",
       "editTitle": "Edit component",
       "estimatedDate": "approx. {{date}}",
       "kmRiddenLabel": "Distance ridden (km)",
+      "lastMaintained": "last {{date}}",
       "linkButton": "Link",
       "linkButtonTitle": "Retroactively assign this still-installed component to a purchase (stays installed)",
       "linkDescReturned": "Assigns the removed component to a purchase and returns it to stock.",
       "linkDescStillInstalled": "Retroactively assigns this currently installed component to a purchase – it stays installed.",
       "linkedPurchaseTitle": "Linked stock item",
-      "lastMaintained": "last {{date}}",
       "maintenanceButton": "Maintained",
       "maintenanceButtonTitle": "Mark chain as cleaned/oiled",
       "maintenanceDateLabel": "Date",
@@ -427,8 +430,7 @@
       "toStockButtonTitle": "Retroactively assign to a stock item and return it to stock",
       "uninstallButton": "Remove",
       "uninstallButtonTitle": "Remove component and optionally return it to stock",
-      "uninstalledAfter": "removed after {{km}} km",
-      "actionFailed": "Action failed"
+      "uninstalledAfter": "removed after {{km}} km"
     },
     "deleted": {
       "empty": "No components deleted yet.",
@@ -894,6 +896,7 @@
       "title": "Today's Form"
     },
     "wear": {
+      "maintenanceDue": "Chain maintenance due",
       "title": "Wear Warning"
     }
   },
@@ -1477,9 +1480,12 @@
       "bezierLabel": "Curve smoothing",
       "bucketsHint": "Color steps on the activity map (5–40)",
       "bucketsLabel": "Speed color steps",
+      "chainMaintenanceKmHint": "After this many km since the last cleaning/oiling, the chain is due for maintenance",
+      "chainMaintenanceKmLabel": "Chain maintenance interval",
       "errors": {
         "bezierRange": "Curve smoothing: 0.0 – 0.5",
         "bucketsRange": "Color steps: 5 – 40",
+        "chainMaintenanceKmRange": "Chain maintenance interval: 50 – 1000 km",
         "simplifyRange": "Track tolerance: 1 – 20 m",
         "sparklineRange": "Sparkline weeks: 4 – 16",
         "wearPctRange": "Wear warning threshold: 50 – 100 %"
@@ -1563,10 +1569,7 @@
       "title": "Heart rate correction"
     },
     "import": {
-      "confirmTextAfterStrong": ", then import.",
-      "confirmTextBeforeStrong": "First",
-      "confirmTextIntro": "A repeated import duplicates track points, laps and route comparisons.",
-      "confirmTextStrong": "reset the database",
+      "confirmTextIntro": "Rides that were already imported are read in again, not duplicated. Deleted Strava rides come back if they are in the export.",
       "confirmTitle": "⚠ Database already contains activities",
       "done": "Completed",
       "error": "Import failed",
@@ -1637,13 +1640,13 @@
     "reset": {
       "backupSavedPrefix": "Backup saved beforehand:",
       "clearButton": "Clear database",
-      "confirmText": "All imported data will be permanently deleted. Really continue?",
+      "confirmText": "All rides from the ZIP import and all other sports will be deleted. Really continue?",
       "confirmYes": "Yes, clear now",
       "deleting": "Deleting…",
       "done": "Database has been cleared.",
       "genericError": "Error while resetting",
       "genericFailure": "Error",
-      "subtitle": "Deletes all activities, tracks, laps and bikes – personal settings are kept.",
+      "subtitle": "Deletes all rides from the ZIP import and all other sports. Individually imported rides, bikes and settings are kept.",
       "title": "Reset Database"
     },
     "tabs": {
@@ -1671,6 +1674,7 @@
       "hours": "h",
       "hoursPerWeek": "h / week",
       "kg": "kg",
+      "km": "km",
       "kmPerYear": "km / year",
       "kmh": "km/h",
       "m": "m",

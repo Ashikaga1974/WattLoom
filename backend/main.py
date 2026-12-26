@@ -11,6 +11,7 @@ from backend.api import activities, tracks, bikes, heatmap, analytics, settings,
 from backend import cache_warmup, demo_mode
 from backend.database import db_connection, init_db
 from backend.paths import FRONTEND_DIST_DIR, LOG_FILE, MEDIA_DIR
+from backend.spa import index_response
 from backend.utils import is_path_under
 
 _LOG_FILE = LOG_FILE
@@ -103,7 +104,7 @@ if FRONTEND_DIST_DIR.is_dir():
             and not request.url.path.startswith(("/assets/", "/media/"))
             and not is_path_under(request.url.path, _API_DOCS_PATHS)
         ):
-            return FileResponse(FRONTEND_DIST_DIR / "index.html")
+            return index_response(FRONTEND_DIST_DIR)
         return await call_next(request)
 
     @app.get("/{full_path:path}")
@@ -111,4 +112,4 @@ if FRONTEND_DIST_DIR.is_dir():
         candidate = FRONTEND_DIST_DIR / full_path
         if full_path and candidate.is_file():
             return FileResponse(candidate)
-        return FileResponse(FRONTEND_DIST_DIR / "index.html")
+        return index_response(FRONTEND_DIST_DIR)

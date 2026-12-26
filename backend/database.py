@@ -1320,6 +1320,93 @@ def _migration_008_add_temp_chart_translations(conn) -> None:
     _apply_translation_changes(conn, {}, _TRANSLATION_INSERTS_008)
 
 
+# Texte zur Kettenpflege, die im Seed fehlten – Neuinstallationen zeigten den rohen Schlüssel
+_TRANSLATION_INSERTS_009 = {
+    ("de", "dashboard", "wear.maintenanceDue"): "Kettenpflege fällig",
+    ("de", "settings", "appConfig.chainMaintenanceKmLabel"): "Ketten-Pflegeintervall",
+    ("de", "settings", "appConfig.chainMaintenanceKmHint"): "Nach so vielen km seit der letzten Pflege gilt die Kette als reinigungs-/ölbedürftig",
+    ("de", "settings", "appConfig.errors.chainMaintenanceKmRange"): "Ketten-Pflegeintervall: 50 – 1000 km",
+    ("de", "settings", "units.km"): "km",
+    ("en", "dashboard", "wear.maintenanceDue"): "Chain maintenance due",
+    ("en", "settings", "appConfig.chainMaintenanceKmLabel"): "Chain maintenance interval",
+    ("en", "settings", "appConfig.chainMaintenanceKmHint"): "After this many km since the last cleaning/oiling, the chain is due for maintenance",
+    ("en", "settings", "appConfig.errors.chainMaintenanceKmRange"): "Chain maintenance interval: 50 – 1000 km",
+    ("en", "settings", "units.km"): "km",
+}
+
+
+def _migration_009_add_chain_maintenance_translations(conn) -> None:
+    """Legt die fehlenden Texte zur Kettenpflege an; bestehende Schlüssel bleiben unangetastet."""
+    _apply_translation_changes(conn, {}, _TRANSLATION_INSERTS_009)
+
+
+# Texte, die dem tatsächlichen Verhalten widersprachen (Kartenfarben, Reimport, Reset)
+_TRANSLATION_UPDATES_010 = {
+    ("de", "calculations", "mapSpeed.intro"): (
+        "Die Route wird in Segmente gleicher Farbe aufgeteilt. Langsam = Blau, schnell = Rot.",
+        "Die Route wird in Segmente gleicher Farbe aufgeteilt. Langsam = Grün, schnell = Rot.",
+    ),
+    ("de", "calculations", "mapSpeed.colorModelFormula"): (
+        "HSL(240 − t·240, 80%, 55%) mit t = (v − v_min) / (v_max − v_min)",
+        "HSL(120 − t·120, 90%, 50%) mit t = (v − v_min) / (v_max − v_min)",
+    ),
+    ("de", "settings", "import.confirmTextIntro"): (
+        "Ein erneuter Import dupliziert Track-Punkte, Laps und Streckenvergleiche.",
+        "Bereits importierte Fahrten werden neu eingelesen und nicht doppelt angelegt. Gelöschte Strava-Fahrten kommen zurück, wenn sie im Export stehen.",
+    ),
+    ("de", "settings", "reset.confirmText"): (
+        "Alle importierten Daten werden unwiderruflich gelöscht. Wirklich fortfahren?",
+        "Alle Fahrten aus dem ZIP-Import und alle anderen Sportarten werden gelöscht. Wirklich fortfahren?",
+    ),
+    ("de", "settings", "reset.subtitle"): (
+        "Löscht alle Aktivitäten, Tracks, Laps und Bikes – persönliche Einstellungen bleiben erhalten.",
+        "Löscht alle Fahrten aus dem ZIP-Import und alle anderen Sportarten. Einzeln importierte Fahrten, Bikes und Einstellungen bleiben erhalten.",
+    ),
+    ("en", "calculations", "mapSpeed.intro"): (
+        "The route is split into segments of equal color. Slow = blue, fast = red.",
+        "The route is split into segments of equal color. Slow = green, fast = red.",
+    ),
+    ("en", "calculations", "mapSpeed.colorModelFormula"): (
+        "HSL(240 − t·240, 80%, 55%) with t = (v − v_min) / (v_max − v_min)",
+        "HSL(120 − t·120, 90%, 50%) with t = (v − v_min) / (v_max − v_min)",
+    ),
+    ("en", "settings", "import.confirmTextIntro"): (
+        "A repeated import duplicates track points, laps and route comparisons.",
+        "Rides that were already imported are read in again, not duplicated. Deleted Strava rides come back if they are in the export.",
+    ),
+    ("en", "settings", "reset.confirmText"): (
+        "All imported data will be permanently deleted. Really continue?",
+        "All rides from the ZIP import and all other sports will be deleted. Really continue?",
+    ),
+    ("en", "settings", "reset.subtitle"): (
+        "Deletes all activities, tracks, laps and bikes – personal settings are kept.",
+        "Deletes all rides from the ZIP import and all other sports. Individually imported rides, bikes and settings are kept.",
+    ),
+}
+
+
+def _migration_010_correct_outdated_texts(conn) -> None:
+    """Korrigiert überholte Texte und entfernt die Empfehlung, vor einem Reimport zurückzusetzen."""
+    _apply_translation_changes(conn, _TRANSLATION_UPDATES_010, {})
+    conn.execute(
+        "DELETE FROM translations WHERE ns = 'settings' AND key IN "
+        "('import.confirmTextBeforeStrong', 'import.confirmTextStrong', 'import.confirmTextAfterStrong')"
+    )
+
+
+_TRANSLATION_INSERTS_011 = {
+    ("de", "bikes", "componentRow.confirmDeleteQuestion"): "Teil endgültig löschen? Es gilt dann als entsorgt.",
+    ("de", "bikes", "componentRow.confirmDeleteYes"): "Ja, löschen",
+    ("en", "bikes", "componentRow.confirmDeleteQuestion"): "Permanently delete this part? It will then count as disposed of.",
+    ("en", "bikes", "componentRow.confirmDeleteYes"): "Yes, delete",
+}
+
+
+def _migration_011_add_component_delete_confirmation(conn) -> None:
+    """Legt die Texte der Rückfrage vor dem Löschen einer Komponente an."""
+    _apply_translation_changes(conn, {}, _TRANSLATION_INSERTS_011)
+
+
 # Reihenfolge = Versionsnummer. Nur anhängen, nie umnummerieren oder entfernen – PRAGMA user_version
 # bestehender DBs zeigt auf diese Nummern.
 _MIGRATIONS = [
@@ -1331,6 +1418,9 @@ _MIGRATIONS = [
     (6, _migration_006_add_rolling_partial_tooltip),
     (7, _migration_007_add_demo_mode_translations),
     (8, _migration_008_add_temp_chart_translations),
+    (9, _migration_009_add_chain_maintenance_translations),
+    (10, _migration_010_correct_outdated_texts),
+    (11, _migration_011_add_component_delete_confirmation),
 ]
 
 

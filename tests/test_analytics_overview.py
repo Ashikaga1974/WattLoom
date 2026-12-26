@@ -216,6 +216,17 @@ class TestWrapped:
         assert result["monthly_km"][2] == 20.0   # März = Index 2
         assert result["monthly_km"][5] == 50.0   # Juni = Index 5
 
+    def test_elevation_and_calories_are_summed_with_missing_values_as_zero(self, db, monkeypatch):
+        _patch_db(monkeypatch, db)
+        _insert_activity(db, 1, "2026-03-02T08:00:00", elevation_gain_m=100.0, calories=400.0)
+        _insert_activity(db, 2, "2026-06-15T08:00:00", elevation_gain_m=600.5, calories=900.0)
+        _insert_activity(db, 3, "2026-07-01T08:00:00", elevation_gain_m=None, calories=None)
+        db.commit()
+
+        totals = get_wrapped(year=2026, tz_offset=0)["totals"]
+        assert totals["elevation_m"] == 700.5
+        assert totals["calories"] == 1300.0
+
     def test_no_data_returns_empty_shape(self, db, monkeypatch):
         _patch_db(monkeypatch, db)
         result = get_wrapped(year=2026, tz_offset=0)

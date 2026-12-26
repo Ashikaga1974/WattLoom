@@ -43,7 +43,6 @@ export function ImportZipCard({
             </p>
             <p className="text-xs text-muted-foreground">
               {ts('import.confirmTextIntro')}
-              {' '}{ts('import.confirmTextBeforeStrong')} <strong>{ts('import.confirmTextStrong')}</strong>{ts('import.confirmTextAfterStrong')}
             </p>
             <div className="flex gap-3">
               <button

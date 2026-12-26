@@ -33,6 +33,7 @@ export function ComponentRow({
   const [maintaining, setMaintaining] = useState(false);
   const [maintainDate, setMaintainDate] = useState(new Date().toISOString().slice(0, 10));
   const [menuOpen, setMenuOpen] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   // Nur relevant für Altbestand ohne bestehenden Lagerbezug (Übergang zum Einkaufs-Lager)
   const availableStock = stockItems.filter(p => p.quantity - p.installed_count > 0);
@@ -123,7 +124,7 @@ export function ComponentRow({
     setError(null);
     try { await api.deleteBikeComponent(bikeId, comp.id); onChanged(); }
     catch (e) { setError(e instanceof Error ? e.message : t('componentRow.actionFailed')); }
-    finally { setBusy(false); }
+    finally { setBusy(false); setConfirmDelete(false); }
   }
   async function handleMaintain() {
     setBusy(true);
@@ -296,7 +297,7 @@ export function ComponentRow({
                     </button>
                   )}
                   <hr className="my-1 border-border" />
-                  <button onClick={() => { handleDelete(); setMenuOpen(false); }}
+                  <button onClick={() => { setConfirmDelete(true); setMenuOpen(false); }}
                     className="w-full text-left text-sm px-2.5 py-1.5 rounded-md text-red-500 hover:bg-red-50 dark:hover:bg-red-950"
                     title={t('componentRow.deleteButtonTitle')}>
                     {t('common:actions.delete')}
@@ -307,6 +308,20 @@ export function ComponentRow({
           </div>
         </div>
       </div>
+
+      {confirmDelete && (
+        <div className="mt-1.5 flex flex-wrap items-center gap-2 rounded-lg border border-red-500/30 bg-red-500/5 p-2.5">
+          <span className="text-sm flex-1 min-w-[200px]">{t('componentRow.confirmDeleteQuestion')}</span>
+          <button onClick={handleDelete} disabled={busy}
+            className={`${actionBtn} border-red-500/40 text-red-500 hover:bg-red-500/10`}>
+            {t('componentRow.confirmDeleteYes')}
+          </button>
+          <button onClick={() => setConfirmDelete(false)} disabled={busy}
+            className={`${actionBtn} border-border text-muted-foreground hover:bg-muted`}>
+            {t('common:actions.cancel')}
+          </button>
+        </div>
+      )}
 
       {/* Ketten-Pflege-Panel: nur bei tatsächlicher Fälligkeit oder aktivem Formular sichtbar */}
       {!isRetired && maintenancePct != null && (maintenanceDue || maintaining) && (
