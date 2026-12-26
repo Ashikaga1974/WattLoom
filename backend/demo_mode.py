@@ -62,6 +62,7 @@ def _build_demo_db() -> None:
     """Erzeugt die Demo-DB in einer Temp-Datei und tauscht sie erst danach aus – ein Abbruch
     mittendrin hinterlässt so keine halb befüllte Demo-DB."""
     # Lazy: seed_demo_data importiert backend.database, das wiederum dieses Modul importiert
+    from backend.demo_translations import translate_demo_names
     from backend.seed_demo_data import seed_demo_data
 
     tmp_path = DEMO_DB_PATH.with_name(f"{DEMO_DB_PATH.name}.tmp")
@@ -71,6 +72,9 @@ def _build_demo_db() -> None:
     try:
         seed_demo_data(conn)
         _copy_language_from_real_db(conn)
+        language = conn.execute("SELECT value FROM config WHERE key = 'language'").fetchone()[0]
+        if language == "en":
+            translate_demo_names(conn)
         conn.commit()
     finally:
         conn.close()

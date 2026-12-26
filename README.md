@@ -157,6 +157,7 @@ management. That's a deliberate design choice, as long as you follow this rule:
 
 | Document | For |
 |----------|-----|
+| [User manual (PDF)](documentation/manual/WattLoom-User-Manual.pdf) | Step-by-step guide with screenshots, also included in the Windows ZIP ([German version](documentation/manual/WattLoom-Benutzerhandbuch.pdf)) |
 | [Calculations](documentation/CALCULATIONS.md) | How power, training load, scores and records are computed |
 | [Development](documentation/DEVELOPMENT.md) | Running from source, tests, builds, releases |
 | [Architecture](documentation/ARCHITECTURE.md) | Project structure, database schema, tech stack |

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { api } from '@/lib/api';
 import { useConfig } from '@/lib/config-context';
+import { getLocale, getMonthNames } from '@/lib/format';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
 import {
@@ -11,7 +12,7 @@ import {
 import type { TooltipPayloadEntry } from 'recharts';
 import { ChartTooltip } from '@/components/ui/chart-tooltip';
 
-import { PALETTE, MONTHS, type MonthlyEntry } from './shared';
+import { PALETTE, type MonthlyEntry } from './shared';
 import { StatTile } from './StatTile';
 
 function YearComparisonTooltip({ active, payload, label, years }: { active?: boolean; payload?: readonly TooltipPayloadEntry[]; label?: string; years: number[] }) {
@@ -33,8 +34,8 @@ function compYearColor(years: number[], year: number): string {
   return PALETTE[years.indexOf(year) % PALETTE.length];
 }
 
-function buildMonthlyData(data: MonthlyEntry[], selectedYears: number[]) {
-  return MONTHS.map((label, i) => {
+function buildMonthlyData(data: MonthlyEntry[], selectedYears: number[], monthNames: string[]) {
+  return monthNames.map((label, i) => {
     const month = i + 1;
     const row: Record<string, number | string> = { month: label };
     for (const y of selectedYears) {
@@ -85,7 +86,7 @@ export function YearComparisonTab() {
     setSelectedYears(prev => prev.includes(year) ? prev.filter(y => y !== year) : [...prev, year]);
   }
 
-  const chartData = useMemo(() => buildMonthlyData(rawData, sortedSelected), [rawData, sortedSelected]);
+  const chartData = buildMonthlyData(rawData, sortedSelected, getMonthNames());
 
   if (loading) return <div className="h-64 bg-muted animate-pulse rounded-xl" />;
   if (error) return <EmptyState message={error} />;
@@ -170,7 +171,7 @@ export function YearComparisonTab() {
                   key={year}
                   icon={medal(year)}
                   label={<span style={{ color }}>{year}</span>}
-                  value={<>{totalKm.toLocaleString('de-DE')} <span className="text-xs font-normal" style={{ color }}>km</span></>}
+                  value={<>{totalKm.toLocaleString(getLocale())} <span className="text-xs font-normal" style={{ color }}>km</span></>}
                   valueColor={color}
                   sub={t('yearComparisonTab.activeMonthsStat', { count: activeMonths, avg: avgKm })}
                   bg={`${color}11`}

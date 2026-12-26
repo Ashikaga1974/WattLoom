@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/select';
 import { api } from '@/lib/api';
 import { useConfig } from '@/lib/config-context';
+import { getLocale } from '@/lib/format';
 import { ChartTooltip } from '@/components/ui/chart-tooltip';
 import {
   ComposedChart, Line, XAxis, YAxis, CartesianGrid,
@@ -549,8 +550,7 @@ function effAreaPath(pts: { x: number; y: number }[], baseY: number): string {
 }
 
 function EffizienzTab() {
-  const { t, i18n } = useTranslation('hrcurve');
-  const dateLocale = i18n.language?.startsWith('en') ? 'en-US' : 'de-DE';
+  const { t } = useTranslation('hrcurve');
   const EFF_W = 900, EFF_H = 200;
   const EFF_PAD = { top: 20, right: 20, bottom: 40, left: 44 };
   const EFF_CW = EFF_W - EFF_PAD.left - EFF_PAD.right;
@@ -584,7 +584,7 @@ function EffizienzTab() {
         const avgSpeed = pts.reduce((s, p) => s + p.speed_kmh, 0) / pts.length;
         const avgHr = pts.reduce((s, p) => s + p.hr, 0) / pts.length;
         const [y, m] = month.split('-');
-        const label = new Date(Number(y), Number(m) - 1, 1).toLocaleDateString(dateLocale, {
+        const label = new Date(Number(y), Number(m) - 1, 1).toLocaleDateString(getLocale(), {
           month: 'short', year: '2-digit',
         });
         return { month, label, avgSpeed, avgHr, eff: avgSpeed / avgHr * 100, count: pts.length, year: Number(y) };

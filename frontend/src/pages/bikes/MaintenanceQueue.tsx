@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import type { Bike, BikeComponent } from '@/lib/api';
+import { getLocale } from '@/lib/format';
 import { componentLabel, wearColor } from './componentTypes';
 
 // Kritischste Verschleiß-Kandidaten über alle aktiven Bikes hinweg, absteigend sortiert –
@@ -38,7 +39,7 @@ export function MaintenanceQueue({ bikes }: { bikes: Bike[] }) {
             const pct = comp.pct_used ?? 0;
             const color = wearColor(pct);
             const dateLabel = comp.estimated_service_date
-              ? new Date(comp.estimated_service_date + 'T00:00:00').toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' })
+              ? new Date(comp.estimated_service_date + 'T00:00:00').toLocaleDateString(getLocale(), { day: '2-digit', month: '2-digit' })
               : null;
             return (
               <button

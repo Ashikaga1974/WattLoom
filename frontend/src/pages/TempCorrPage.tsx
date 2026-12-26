@@ -10,7 +10,7 @@ import {
   Tooltip, ResponsiveContainer, Area, AreaChart, Cell, ReferenceLine,
 } from 'recharts';
 import { useConfig } from '@/lib/config-context';
-import { fmtDayFull } from '@/lib/format';
+import { fmtDayFull, getLocale } from '@/lib/format';
 
 // --- Wind-Impact-Typen und Hilfsfunktionen ---
 
@@ -124,7 +124,7 @@ function withYearAverage<T extends { day: string; temp_c: number }>(pts: T[]): (
 }
 
 function formatTimelineTick(ts: number): string {
-  return new Date(ts).toLocaleDateString('de-DE', { month: 'short', year: '2-digit' });
+  return new Date(ts).toLocaleDateString(getLocale(), { month: 'short', year: '2-digit' });
 }
 
 function TimelineTooltip({ active, payload }: { active?: boolean; payload?: { payload: TimelinePt }[] }) {

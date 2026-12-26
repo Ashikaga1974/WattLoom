@@ -23,7 +23,7 @@ function HeroStat({ value, label, primary = false }: { value: string; label: str
 
 // Hero-Banner: letzter Ride, immer ungefiltert
 export function HeroBanner({ activity, loading }: { activity: Activity | null; loading: boolean }) {
-  const { t } = useTranslation(['dashboard', 'common']);
+  const { t } = useTranslation(['dashboard', 'common', 'activities']);
   if (loading) {
     return <Skeleton className="h-44 w-full rounded-2xl" />;
   }
@@ -95,7 +95,7 @@ export function HeroBanner({ activity, loading }: { activity: Activity | null; l
             {hm != null && (
               <>
                 <div className="w-px h-9 bg-border/60 mx-5 shrink-0" />
-                <HeroStat value={fmtNum(hm)} label="Hm" />
+                <HeroStat value={fmtNum(hm)} label={t('activities:table.elevation')} />
               </>
             )}
           </div>

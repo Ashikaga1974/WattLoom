@@ -24,7 +24,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { InsightCard } from '@/components/ui/insight-card';
 import { ChartTooltip } from '@/components/ui/chart-tooltip';
 import { EmptyState } from '@/components/ui/empty-state';
-import { fmtDate } from '@/lib/format';
+import { fmtDate, getLocale } from '@/lib/format';
 import type { Insight } from '@/lib/insights';
 import { BRAND_STRONG } from '@/lib/colors';
 
@@ -37,7 +37,7 @@ function speedColor(speed: number, min: number, max: number, lightness = 52): st
 }
 
 function formatTs(ts: number): string {
-  return new Date(ts).toLocaleDateString('de-DE', { month: 'short', year: '2-digit' });
+  return new Date(ts).toLocaleDateString(getLocale(), { month: 'short', year: '2-digit' });
 }
 
 // --- Insights ---

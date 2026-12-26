@@ -45,6 +45,9 @@ jobs:
       - name: PyInstaller-Build
         run: pyinstaller wattloom.spec --noconfirm
 
+      - name: Handbücher neben die exe legen
+        run: Copy-Item documentation/manual/*.pdf dist/WattLoom/ -ErrorAction Stop
+
       - uses: actions/upload-artifact@v4
         with:
           name: WattLoom-windows
@@ -67,5 +70,9 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: WattLoom-windows.zip
+          files: |
+            WattLoom-windows.zip
+            documentation/manual/WattLoom-User-Manual.pdf
+            documentation/manual/WattLoom-Benutzerhandbuch.pdf
+          fail_on_unmatched_files: true
           body_path: release-notes.md

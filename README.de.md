@@ -157,10 +157,11 @@ folgende Regel gilt:
 
 ## Dokumentation
 
-Die technische Dokumentation ist nur auf Englisch verfügbar.
+Das Benutzerhandbuch gibt es auf Deutsch und Englisch, die technische Dokumentation nur auf Englisch.
 
 | Dokument | Inhalt |
 |----------|--------|
+| [Benutzerhandbuch (PDF)](documentation/manual/WattLoom-Benutzerhandbuch.pdf) | Schritt-für-Schritt-Anleitung mit Bildern, liegt auch in der Windows-ZIP ([englische Fassung](documentation/manual/WattLoom-User-Manual.pdf)) |
 | [Calculations](documentation/CALCULATIONS.md) | Wie Leistung, Trainingslast, Scores und Bestzeiten berechnet werden |
 | [Development](documentation/DEVELOPMENT.md) | Start aus dem Quellcode, Tests, Builds, Releases |
 | [Architecture](documentation/ARCHITECTURE.md) | Projektstruktur, Datenbankschema, Tech-Stack |

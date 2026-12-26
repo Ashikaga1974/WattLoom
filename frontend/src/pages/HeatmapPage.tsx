@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api } from '@/lib/api';
+import { getLocale } from '@/lib/format';
 import { PageHeader } from '@/components/ui/page-header';
 import { EmptyState } from '@/components/ui/empty-state';
 
@@ -138,7 +139,7 @@ export default function HeatmapPage() {
     <div className="space-y-4">
       <PageHeader
         title={t('title')}
-        subtitle={!loading ? t('gpsPoints', { value: pointCount.toLocaleString('de-DE') }) : undefined}
+        subtitle={!loading ? t('gpsPoints', { value: pointCount.toLocaleString(getLocale()) }) : undefined}
         years={availableYears}
         selectedYear={selectedYear || null}
         onYearChange={handleYearChange}

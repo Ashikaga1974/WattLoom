@@ -144,6 +144,9 @@ or tag – it prints the matching `git` commands. Pushing the tag starts the Win
 creates the GitHub release with the matching `CHANGELOG.md` section as its description
 (`scripts/changelog_section.py`).
 
+The user manuals in `documentation/manual/` (English and German PDF) are attached to the release
+and copied into the Windows ZIP. The build fails if one of them is missing.
+
 Versioning follows SemVer: patch = bugfixes only, minor = new features, major = breaking
 changes (e.g. incompatible data/import format).
 

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { api, type ActivityStats, type Bike, type Activity, type WeeklyStats, type MonthlyStats, type WeeklyVolume, type PmcDay, type PrEvent } from '@/lib/api';
 import { useConfig } from '@/lib/config-context';
+import { getMonthNames } from '@/lib/format';
 import { EmptyState } from '@/components/ui/empty-state';
 
 import { HeroBanner } from './dashboard/HeroBanner';
@@ -16,7 +17,6 @@ import { VolumeChart } from './dashboard/VolumeChart';
 import { RecentActivitiesList } from './dashboard/RecentActivitiesList';
 import { BikesList } from './dashboard/BikesList';
 
-const MONTHS = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
 const VOL_WEEKS = 8;
 
 export default function DashboardPage() {
@@ -26,7 +26,6 @@ export default function DashboardPage() {
   const [bikes, setBikes] = useState<Bike[]>([]);
   const [recentActivities, setRecentActivities] = useState<Activity[]>([]);
   const [sparkData, setSparkData] = useState<(WeeklyStats | MonthlyStats)[]>([]);
-  const [sparkLabels, setSparkLabels] = useState<string[]>([]);
   const [weeklyVol, setWeeklyVol] = useState<WeeklyVolume[]>([]);
   const [pmcCurrent, setPmcCurrent] = useState<PmcDay | null>(null);
   const [prEventList, setPrEventList] = useState<PrEvent[]>([]);
@@ -61,13 +60,6 @@ export default function DashboardPage() {
       setSparkData(sp);
       setWeeklyVol(vol);
 
-      if (year) {
-        setSparkLabels(MONTHS);
-      } else {
-        setSparkLabels(
-          (sp as WeeklyStats[]).map(w => (w.weeks_ago === 0 ? t('charts.current') : t('charts.weeksAgo', { weeks: w.weeks_ago })))
-        );
-      }
     } catch (e) {
       setError(e instanceof Error ? e.message : t('error.unknown'));
     } finally {
@@ -104,8 +96,14 @@ export default function DashboardPage() {
     load(year);
   }
 
+  // Beim Rendern statt beim Laden bilden, damit die Labels einem Sprachwechsel folgen
+  const monthNames = getMonthNames();
+  function sparkLabel(d: WeeklyStats | MonthlyStats, i: number): string {
+    if (!('weeks_ago' in d)) return monthNames[i] ?? '';
+    return d.weeks_ago === 0 ? t('charts.current') : t('charts.weeksAgo', { weeks: d.weeks_ago });
+  }
   const chartData = sparkData.map((d, i) => ({
-    label: sparkLabels[i] ?? '',
+    label: sparkLabel(d, i),
     km: Math.round(d.distance_km),
     count: d.count,
     hm: Math.round(d.elevation_m),

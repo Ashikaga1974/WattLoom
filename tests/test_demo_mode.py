@@ -6,6 +6,7 @@ from fastapi import HTTPException
 
 from backend import cache, demo_mode
 from backend.api import importer, system
+from backend.demo_translations import ENGLISH_NAMES
 
 
 @pytest.fixture
@@ -44,6 +45,21 @@ class TestEnableDisable:
         with closing(sqlite3.connect(demo_paths / "demo.db")) as conn:
             language = conn.execute("SELECT value FROM config WHERE key = 'language'").fetchone()[0]
         assert language == "en"
+
+    def test_demo_names_follow_language(self, demo_paths):
+        demo_mode.enable()
+        with closing(sqlite3.connect(demo_paths / "demo.db")) as conn:
+            english = {r[0] for r in conn.execute("SELECT name FROM activities")}
+        demo_mode.disable()
+        with closing(sqlite3.connect(demo_paths / "mybiking.db")) as conn:
+            conn.execute("UPDATE config SET value = 'de' WHERE key = 'language'")
+            conn.commit()
+        demo_mode.enable()
+        with closing(sqlite3.connect(demo_paths / "demo.db")) as conn:
+            german = {r[0] for r in conn.execute("SELECT name FROM activities")}
+
+        assert german <= set(ENGLISH_NAMES)
+        assert english <= set(ENGLISH_NAMES.values())
 
     def test_enable_does_not_touch_real_db(self, demo_paths):
         before = (demo_paths / "mybiking.db").read_bytes()

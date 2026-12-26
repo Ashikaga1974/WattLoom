@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api, type BikeComponent, type Purchase } from '@/lib/api';
 import { Badge } from '@/components/ui/badge';
-import { fmtNum } from '@/lib/format';
+import { fmtNum, getLocale } from '@/lib/format';
 import { useConfig } from '@/lib/config-context';
 import { componentLabel, COMPONENT_TYPES, wearColor } from './componentTypes';
 
@@ -139,7 +139,7 @@ export function ComponentRow({
   }
 
   const installedLabel = comp.added_at
-    ? new Date(comp.added_at + 'T00:00:00').toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' })
+    ? new Date(comp.added_at + 'T00:00:00').toLocaleDateString(getLocale(), { day: '2-digit', month: '2-digit', year: 'numeric' })
     : null;
 
   const fieldCls = "w-full rounded-md border border-border bg-background px-2.5 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-primary";
@@ -237,7 +237,7 @@ export function ComponentRow({
             {pct >= 100
               ? <span className="font-semibold" style={{ color }}>· {t('componentRow.maintenanceDue')}</span>
               : comp.estimated_service_date && (
-                <span>· {t('componentRow.estimatedDate', { date: new Date(comp.estimated_service_date + 'T00:00:00').toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }) })}</span>
+                <span>· {t('componentRow.estimatedDate', { date: new Date(comp.estimated_service_date + 'T00:00:00').toLocaleDateString(getLocale(), { day: '2-digit', month: '2-digit', year: 'numeric' }) })}</span>
               )}
           </div>
         </div>
@@ -329,7 +329,7 @@ export function ComponentRow({
           <span className="tabular-nums">
             {fmtNum(Math.round(comp.km_since_maintenance ?? 0))} / {fmtNum(chain_maintenance_km)} km ·{' '}
             {comp.last_maintained_at
-              ? t('componentRow.lastMaintained', { date: new Date(comp.last_maintained_at + 'T00:00:00').toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }) })
+              ? t('componentRow.lastMaintained', { date: new Date(comp.last_maintained_at + 'T00:00:00').toLocaleDateString(getLocale(), { day: '2-digit', month: '2-digit', year: 'numeric' }) })
               : t('componentRow.neverMaintained')}
           </span>
         </div>

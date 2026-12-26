@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.4.2 – 2026-12-26
+
+- User manual in English and German (PDF): attached to every release and included in the Windows ZIP
+- English interface: dates, numbers, month names and the map legend no longer appear in German
+- Demo mode shows English ride names when the interface is set to English
+
 ## v1.4.1 – 2026-12-26
 
 - Yearly review: elevation gain and calories now show the actual totals (previously only the number of rides was counted)

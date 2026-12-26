@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 
 import { api, type Activity, type Bike, type OtherActivity } from '@/lib/api';
-import { fmtKm, fmtTime, fmtDate, fmtClock, fmtWeekday, fmtSpeed } from '@/lib/format';
+import { fmtKm, fmtTime, fmtDate, fmtClock, fmtWeekday, fmtSpeed, getLocale } from '@/lib/format';
 import { rideTitleWithDevice } from '@/lib/activity-display';
 import { cn } from '@/lib/utils';
 import { PageHeader } from '@/components/ui/page-header';
@@ -222,8 +222,8 @@ export default function ActivitiesPage() {
                 : 'bg-muted text-muted-foreground',
             )}>
               {tab === 'rides'
-                ? total.toLocaleString('de-DE')
-                : workouts.length.toLocaleString('de-DE')}
+                ? total.toLocaleString(getLocale())
+                : workouts.length.toLocaleString(getLocale())}
             </span>
             {activeTab === tab && (
               <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary rounded-full" />
@@ -289,8 +289,8 @@ export default function ActivitiesPage() {
 
             <span className="ml-auto text-sm text-muted-foreground">
               {activeTab === 'rides'
-                ? t('filters.countRides', { count: total, formattedCount: total.toLocaleString('de-DE') })
-                : t('filters.countWorkouts', { count: workouts.length, formattedCount: workouts.length.toLocaleString('de-DE') })}
+                ? t('filters.countRides', { count: total, formattedCount: total.toLocaleString(getLocale()) })
+                : t('filters.countWorkouts', { count: workouts.length, formattedCount: workouts.length.toLocaleString(getLocale()) })}
             </span>
           </div>
         </CardContent>

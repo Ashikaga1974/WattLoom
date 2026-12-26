@@ -9,7 +9,7 @@ import {
 } from 'recharts';
 import type { TooltipPayloadEntry } from 'recharts';
 import { api, type WorkoutDetail } from '@/lib/api';
-import { fmtTime } from '@/lib/format';
+import { fmtTime, getLocale } from '@/lib/format';
 import { workoutTitle } from '@/lib/activity-display';
 import { useConfig } from '@/lib/config-context';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -138,15 +138,15 @@ function IntensityGauge({ avgHr, hrMax, ratio, t }: IntensityGaugeProps) {
 
 function fmtFullDate(iso: string, timeSuffix: string): { weekday: string; date: string; time: string } {
   const d = new Date(iso + (iso.includes('Z') ? '' : 'Z'));
-  const weekday = d.toLocaleDateString('de-DE', { weekday: 'long' });
-  const date = d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
-  const time = d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + timeSuffix;
+  const weekday = d.toLocaleDateString(getLocale(), { weekday: 'long' });
+  const date = d.toLocaleDateString(getLocale(), { day: 'numeric', month: 'long', year: 'numeric' });
+  const time = d.toLocaleTimeString(getLocale(), { hour: '2-digit', minute: '2-digit' }) + timeSuffix;
   return { weekday, date, time };
 }
 
 function fmtShortDate(iso: string): string {
   const d = new Date(iso + (iso.includes('Z') ? '' : 'Z'));
-  return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: '2-digit' });
+  return d.toLocaleDateString(getLocale(), { day: '2-digit', month: '2-digit', year: '2-digit' });
 }
 
 // ─── Count-Up Hook ────────────────────────────────────────────────────────────

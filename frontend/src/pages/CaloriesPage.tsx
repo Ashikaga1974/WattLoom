@@ -12,6 +12,7 @@ import {
 } from 'recharts';
 import type { TooltipPayloadEntry } from 'recharts';
 import { useConfig } from '@/lib/config-context';
+import { getLocale } from '@/lib/format';
 
 interface CaloriesData {
   total_kcal:          number;
@@ -51,10 +52,10 @@ function MonthTooltip({ active, payload, label }: { active?: boolean; payload?: 
       active={active}
       label={label}
       rows={[
-        ...(d?.kcal > 0 ? [{ label: t('tooltip.rides', { count: d.rides }), value: `${d.kcal.toLocaleString()} ${t('units.kcal')}`, color: COLOR_RIDES }] : []),
-        ...(d?.kcal_workouts > 0 ? [{ label: t('tooltip.workouts', { count: d.workouts }), value: `${d.kcal_workouts.toLocaleString()} ${t('units.kcal')}`, color: COLOR_WORKOUTS }] : []),
-        ...(d?.kcal > 0 && d?.kcal_workouts > 0 ? [{ label: t('tooltip.total'), value: `${total.toLocaleString()} ${t('units.kcal')}`, separator: true }] : []),
-        ...(d?.rolling_avg > 0 ? [{ label: t('tooltip.rollingAvg'), value: `${d.rolling_avg.toLocaleString()} ${t('units.kcal')}` }] : []),
+        ...(d?.kcal > 0 ? [{ label: t('tooltip.rides', { count: d.rides }), value: `${d.kcal.toLocaleString(getLocale())} ${t('units.kcal')}`, color: COLOR_RIDES }] : []),
+        ...(d?.kcal_workouts > 0 ? [{ label: t('tooltip.workouts', { count: d.workouts }), value: `${d.kcal_workouts.toLocaleString(getLocale())} ${t('units.kcal')}`, color: COLOR_WORKOUTS }] : []),
+        ...(d?.kcal > 0 && d?.kcal_workouts > 0 ? [{ label: t('tooltip.total'), value: `${total.toLocaleString(getLocale())} ${t('units.kcal')}`, separator: true }] : []),
+        ...(d?.rolling_avg > 0 ? [{ label: t('tooltip.rollingAvg'), value: `${d.rolling_avg.toLocaleString(getLocale())} ${t('units.kcal')}` }] : []),
       ]}
     />
   );
@@ -70,9 +71,9 @@ function YearTooltip({ active, payload, label }: { active?: boolean; payload?: r
       active={active}
       label={label}
       rows={[
-        ...(d?.kcal > 0 ? [{ label: t('tooltip.rides', { count: d.rides }), value: `${d.kcal.toLocaleString()} ${t('units.kcal')}`, color: COLOR_RIDES }] : []),
-        ...(d?.kcal_workouts > 0 ? [{ label: t('tooltip.workouts', { count: d.workouts }), value: `${d.kcal_workouts.toLocaleString()} ${t('units.kcal')}`, color: COLOR_WORKOUTS }] : []),
-        ...(d?.kcal > 0 && d?.kcal_workouts > 0 ? [{ label: t('tooltip.total'), value: `${total.toLocaleString()} ${t('units.kcal')}`, separator: true }] : []),
+        ...(d?.kcal > 0 ? [{ label: t('tooltip.rides', { count: d.rides }), value: `${d.kcal.toLocaleString(getLocale())} ${t('units.kcal')}`, color: COLOR_RIDES }] : []),
+        ...(d?.kcal_workouts > 0 ? [{ label: t('tooltip.workouts', { count: d.workouts }), value: `${d.kcal_workouts.toLocaleString(getLocale())} ${t('units.kcal')}`, color: COLOR_WORKOUTS }] : []),
+        ...(d?.kcal > 0 && d?.kcal_workouts > 0 ? [{ label: t('tooltip.total'), value: `${total.toLocaleString(getLocale())} ${t('units.kcal')}`, separator: true }] : []),
       ]}
     />
   );
@@ -200,7 +201,7 @@ export default function CaloriesPage() {
             <Card>
               <CardContent className="pt-4 pb-4">
                 <p className="text-xs text-muted-foreground">{t('kpi.avgPerRide')}</p>
-                <p className="text-2xl font-bold mt-1">{data.avg_kcal.toLocaleString()}</p>
+                <p className="text-2xl font-bold mt-1">{data.avg_kcal.toLocaleString(getLocale())}</p>
                 <p className="text-xs text-muted-foreground mt-0.5">{t('units.kcal')}</p>
               </CardContent>
             </Card>
@@ -210,7 +211,7 @@ export default function CaloriesPage() {
               <CardContent className="pt-4 pb-4">
                 <p className="text-xs text-muted-foreground">{t('kpi.avgPerWorkout')}</p>
                 <p className="text-2xl font-bold mt-1">
-                  {data.avg_kcal_workouts ? data.avg_kcal_workouts.toLocaleString() : '–'}
+                  {data.avg_kcal_workouts ? data.avg_kcal_workouts.toLocaleString(getLocale()) : '–'}
                 </p>
                 <p className="text-xs text-muted-foreground mt-0.5">{t('units.kcal')}</p>
               </CardContent>
@@ -221,7 +222,7 @@ export default function CaloriesPage() {
               <CardContent className="pt-4 pb-4">
                 <p className="text-xs text-muted-foreground">{t('kpi.avgPerHour')}</p>
                 <p className="text-2xl font-bold mt-1">
-                  {data.kcal_per_hour ? data.kcal_per_hour.toLocaleString() : '–'}
+                  {data.kcal_per_hour ? data.kcal_per_hour.toLocaleString(getLocale()) : '–'}
                 </p>
                 <p className="text-xs text-muted-foreground mt-0.5">{t('units.kcalPerHour')}</p>
               </CardContent>
@@ -327,7 +328,7 @@ export default function CaloriesPage() {
                 <p className="text-xs text-muted-foreground mt-2">
                   {t('bestYear.label')}{' '}
                   <span className="font-medium text-foreground">{bestYear?.year}</span>{' '}
-                  {t('bestYear.with', { kcal: ((bestYear?.kcal ?? 0) + (bestYear?.kcal_workouts ?? 0)).toLocaleString() })}
+                  {t('bestYear.with', { kcal: ((bestYear?.kcal ?? 0) + (bestYear?.kcal_workouts ?? 0)).toLocaleString(getLocale()) })}
                   {' '}({t('bestYear.rides', { count: bestYear?.rides })}{(bestYear?.workouts ?? 0) > 0 ? ` + ${t('bestYear.workouts', { count: bestYear?.workouts })}` : ''})
                 </p>
               </CardContent>

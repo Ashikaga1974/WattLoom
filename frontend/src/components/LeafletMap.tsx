@@ -10,6 +10,7 @@
 import { useEffect, useRef, useMemo } from 'react';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
+import { useTranslation } from 'react-i18next';
 
 import type { TrackPoint } from '@/lib/api';
 import { BRAND_STRONG } from '@/lib/colors';
@@ -35,6 +36,7 @@ L.Icon.Default.mergeOptions({
 });
 
 export default function LeafletMap({ points = [], multiPoints, speedColorBuckets = 20, onReady, onPointClick, fixedHeight, fullHeight }: LeafletMapProps) {
+  const { t } = useTranslation('activitydetail');
   const containerRef = useRef<HTMLDivElement>(null);
   const hoverMarkerRef = useRef<L.CircleMarker | null>(null);
   const clickMarkerRef = useRef<L.CircleMarker | null>(null);
@@ -206,7 +208,7 @@ export default function LeafletMap({ points = [], multiPoints, speedColorBuckets
           div.style.cssText =
             'background:rgba(255,255,255,0.92);padding:7px 10px;border-radius:8px;font-size:11px;color:#374151;border:1px solid rgba(0,0,0,0.1);pointer-events:none';
           div.innerHTML = `
-            <div style="margin-bottom:4px;font-weight:600">Geschwindigkeit</div>
+            <div style="margin-bottom:4px;font-weight:600">${t('charts.speedTitle')}</div>
             <div style="display:flex;align-items:center;gap:6px">
               <span>${minSpd.toFixed(0)}</span>
               <div style="height:7px;width:80px;background:linear-gradient(to right,hsl(120,80%,55%),hsl(60,80%,55%),hsl(0,80%,55%));border-radius:4px"></div>
@@ -273,7 +275,7 @@ export default function LeafletMap({ points = [], multiPoints, speedColorBuckets
     };
   // onReady bewusst nicht in deps – stabile useCallback-Referenz vorausgesetzt
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [points, multiPoints, speedColorBuckets]);
+  }, [points, multiPoints, speedColorBuckets, t]);
 
   return (
     <div

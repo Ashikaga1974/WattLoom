@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api, type PmcDay, type PmcResponse, type WeeklyVolume } from '@/lib/api';
+import { getLocale, getMonthNames } from '@/lib/format';
 import { EmptyState } from '@/components/ui/empty-state';
 
 // TSB-Zone → Farbe + Label (labelKey wird an den Render-Stellen mit t() übersetzt)
@@ -19,14 +20,12 @@ function rampZone(r: number) {
   return { textClass: 'text-red-400', bgClass: 'bg-red-900/20', borderClass: 'border-red-700/40', suffixKey: 'rampZones.tooFast' };
 }
 
-function fmtDateDE(iso: string) {
-  return new Date(iso).toLocaleDateString('de-DE', { day: '2-digit', month: 'short', year: 'numeric' });
+function fmtDateMedium(iso: string) {
+  return new Date(iso).toLocaleDateString(getLocale(), { day: '2-digit', month: 'short', year: 'numeric' });
 }
 function fmtDateLong(iso: string) {
-  return new Date(iso).toLocaleDateString('de-DE', { day: '2-digit', month: 'long', year: 'numeric' });
+  return new Date(iso).toLocaleDateString(getLocale(), { day: '2-digit', month: 'long', year: 'numeric' });
 }
-
-const MONTHS = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'];
 
 // Chart-Dimensionen PMC
 const W = 1000, H = 220;
@@ -171,6 +170,7 @@ export default function FormPage() {
   for (let v = Math.ceil(minVal / step) * step; v <= maxVal; v += step) yTicks.push(v);
 
   // X-Achse Monats-Labels
+  const monthNames = getMonthNames();
   const xLabels: { x: number; label: string }[] = [];
   let lastMo = -1;
   const n = viewDays.length;
@@ -179,7 +179,7 @@ export default function FormPage() {
     const yr = new Date(d.date).getFullYear();
     if (mo !== lastMo) {
       if (n > 365 && mo % 2 !== 0) { lastMo = mo; return; }
-      xLabels.push({ x: xOf(i), label: mo === 0 ? `${MONTHS[mo]} ${yr}` : MONTHS[mo] });
+      xLabels.push({ x: xOf(i), label: mo === 0 ? `${monthNames[mo]} ${yr}` : monthNames[mo] });
       lastMo = mo;
     }
   });
@@ -228,7 +228,7 @@ export default function FormPage() {
         moCount++;
         const skip = volWeeks.length > 40 ? 2 : 1;
         if (moCount % skip === 0) {
-          volXLabels.push({ x: volXOf(i, volWeeks.length), label: mo === 0 ? `${MONTHS[mo]} ${yr}` : MONTHS[mo] });
+          volXLabels.push({ x: volXOf(i, volWeeks.length), label: mo === 0 ? `${monthNames[mo]} ${yr}` : monthNames[mo] });
         }
         lastMoV = mo;
       }
@@ -677,7 +677,7 @@ export default function FormPage() {
             className="fixed z-50 pointer-events-none rounded-lg bg-card/95 border border-border p-3 text-xs shadow-xl"
             style={{ left: ttLeft, top: ttTop, minWidth: 148 }}
           >
-            <p className="font-medium text-foreground mb-2">{fmtDateDE(hoverDay.date)}</p>
+            <p className="font-medium text-foreground mb-2">{fmtDateMedium(hoverDay.date)}</p>
             <div className="space-y-1">
               <div className="flex justify-between gap-4">
                 <span style={{ color: '#60a5fa' }}>CTL</span>

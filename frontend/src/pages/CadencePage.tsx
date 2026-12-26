@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { PageHeader } from '@/components/ui/page-header';
 import { EmptyState } from '@/components/ui/empty-state';
 import { api, type CadenceData, type CadenceZone } from '@/lib/api';
+import { getLocale } from '@/lib/format';
 
 const ZONE_COLORS: Record<string, string> = {
   Schleppen: '#6b7280',
@@ -297,7 +298,7 @@ export default function CadencePage() {
                           {bar.cadence} rpm
                         </text>
                         <text x={CX} y={CY + 12} fontSize={13} fill="hsl(var(--muted-foreground))" textAnchor="middle">
-                          {bar.count.toLocaleString('de')}×
+                          {bar.count.toLocaleString(getLocale())}×
                         </text>
                       </>
                     ) : null;
@@ -530,7 +531,7 @@ export default function CadencePage() {
                       </div>
                       {eff.count > 0 && (
                         <p className="text-[9px] text-muted-foreground/50 mt-1">
-                          {t('efficiency.points', { count: eff.count, formatted: eff.count.toLocaleString('de') })}
+                          {t('efficiency.points', { count: eff.count, formatted: eff.count.toLocaleString(getLocale()) })}
                         </p>
                       )}
                     </div>

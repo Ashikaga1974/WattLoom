@@ -12,11 +12,11 @@ import {
   ReferenceLine, ReferenceDot, ResponsiveContainer, BarChart, Bar,
 } from 'recharts';
 import type { TooltipPayloadEntry } from 'recharts';
-import { fmtTime } from '@/lib/format';
+import { fmtTime, getLocale, getMonthNames } from '@/lib/format';
 import { ChartTooltip } from '@/components/ui/chart-tooltip';
 import type { Insight } from '@/lib/insights';
 
-import { PALETTE, MONTHS, MONTH_DOYS, type MonthlyEntry } from './shared';
+import { PALETTE, MONTH_DOYS, type MonthlyEntry } from './shared';
 import { StatTile } from './StatTile';
 import { ChangeSummary } from './ChangeSummary';
 import { BRAND_STRONG } from '@/lib/colors';
@@ -147,7 +147,7 @@ function buildLineData(yearData: YearData, years: string[]) {
 
 function doyToLabel(doy: number): string {
   const d = new Date(2024, 0, doy);
-  return d.toLocaleDateString('de-DE', { day: 'numeric', month: 'short' });
+  return d.toLocaleDateString(getLocale(), { day: 'numeric', month: 'short' });
 }
 
 function weekTotalMinutes(w: WeeklyVolume): number {
@@ -358,7 +358,7 @@ export function ProgressTab() {
                   type="number"
                   domain={[1, 366]}
                   ticks={MONTH_DOYS}
-                  tickFormatter={d => MONTHS[MONTH_DOYS.indexOf(d)] ?? ''}
+                  tickFormatter={d => getMonthNames()[MONTH_DOYS.indexOf(d)] ?? ''}
                   tick={{ fontSize: 11 }}
                 />
                 <YAxis
@@ -496,18 +496,18 @@ export function ProgressTab() {
             <StatTile
               icon="🏁"
               label={t('progressTab.forecastYearEnd')}
-              value={`${projection.projEnd.toLocaleString('de-DE')} km`}
+              value={`${projection.projEnd.toLocaleString(getLocale())} km`}
               valueColor={BRAND_STRONG}
             />
             <StatTile
               icon="⏳"
               label={t('progressTab.daysRemaining', { days: projection.remainingDays })}
-              value={t('progressTab.kmOpen', { km: projection.remainingKm.toLocaleString('de-DE') })}
+              value={t('progressTab.kmOpen', { km: projection.remainingKm.toLocaleString(getLocale()) })}
             />
             {projection.prevEnd !== null && (
               <StatTile
                 icon={projection.projEnd >= projection.prevEnd ? '📈' : '📉'}
-                label={t('progressTab.vsYear', { year: projection.prevYear, km: Math.round(projection.prevEnd).toLocaleString('de-DE') })}
+                label={t('progressTab.vsYear', { year: projection.prevYear, km: Math.round(projection.prevEnd).toLocaleString(getLocale()) })}
                 value={`${projection.projEnd >= projection.prevEnd ? '+' : ''}${(projection.projEnd - projection.prevEnd).toFixed(0)} km`}
                 valueColor={projection.projEnd >= projection.prevEnd ? '#4ade80' : '#f87171'}
                 bg={projection.projEnd >= projection.prevEnd ? 'rgba(20,83,45,0.2)' : 'rgba(127,29,29,0.2)'}

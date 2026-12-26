@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api, type Purchase } from '@/lib/api';
-import { fmtNum } from '@/lib/format';
+import { fmtNum, getLocale } from '@/lib/format';
 import { componentLabel, COMPONENT_TYPES, detectAnyBase, resolvePositionalBase } from './componentTypes';
 
 export function AddComponentForm({
@@ -191,7 +191,7 @@ export function AddComponentForm({
             {openReturns.map(r => (
               <option key={r.id} value={r.id}>
                 {fmtNum(Math.round(r.km_ridden ?? 0))} km
-                {r.returned_at ? t('addForm.carryOverReturnedSuffix', { date: new Date(r.returned_at + 'T00:00:00').toLocaleDateString('de-DE') }) : ''}
+                {r.returned_at ? t('addForm.carryOverReturnedSuffix', { date: new Date(r.returned_at + 'T00:00:00').toLocaleDateString(getLocale()) }) : ''}
               </option>
             ))}
           </select>

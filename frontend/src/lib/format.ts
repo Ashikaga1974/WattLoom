@@ -8,6 +8,17 @@ export function setFormatLocale(locale: string): void {
   _locale = locale;
 }
 
+/** Aktuelle Locale (z.B. "en-GB") für toLocale*String-Aufrufe außerhalb dieses Moduls */
+export function getLocale(): string {
+  return _locale;
+}
+
+/** Kurze Monatsnamen (Jan–Dez) in der aktuellen Sprache. Funktion statt Konstante, weil die
+ *  Sprache beim Laden des Moduls noch nicht feststeht. */
+export function getMonthNames(): string[] {
+  return Array.from({ length: 12 }, (_, m) => new Date(2000, m, 1).toLocaleDateString(_locale, { month: 'short' }));
+}
+
 /** Meter → km mit einer Nachkommastelle */
 export function fmtKm(m: number): string {
   return (m / 1000).toFixed(1);

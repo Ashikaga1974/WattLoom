@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api, type Purchase, type StorageLocation } from '@/lib/api';
 import { Card, CardContent } from '@/components/ui/card';
-import { fmtNum } from '@/lib/format';
+import { fmtNum, getLocale } from '@/lib/format';
 import { componentLabel, PURCHASE_TYPE_OPTIONS } from './componentTypes';
 
 const EMPTY_FORM = { name: '', shop: '', url: '', price: '', order_date: '', delivery_date: '', quantity: '1', notes: '', component_type: '', storage_location_id: '' };
@@ -143,7 +143,7 @@ export function PurchasesTab({ externalKey, onChanged }: { externalKey: number; 
 
   function fmtDate(iso: string | null) {
     if (!iso) return '—';
-    return new Date(iso + 'T00:00:00').toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    return new Date(iso + 'T00:00:00').toLocaleDateString(getLocale(), { day: '2-digit', month: '2-digit', year: 'numeric' });
   }
 
   if (loading) return <div className="h-32 animate-pulse rounded-xl bg-muted" />;

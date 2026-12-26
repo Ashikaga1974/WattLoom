@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { api, type DeletedComponent } from '@/lib/api';
-import { fmtNum } from '@/lib/format';
+import { fmtNum, getLocale } from '@/lib/format';
 import { componentLabel } from './componentTypes';
 
 export function DeletedTab() {
@@ -17,7 +17,7 @@ export function DeletedTab() {
 
   function fmtDate(iso: string | null) {
     if (!iso) return '—';
-    return new Date(iso + 'T00:00:00').toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    return new Date(iso + 'T00:00:00').toLocaleDateString(getLocale(), { day: '2-digit', month: '2-digit', year: 'numeric' });
   }
 
   if (loading) return <p className="text-sm text-muted-foreground">{t('deleted.loading')}</p>;

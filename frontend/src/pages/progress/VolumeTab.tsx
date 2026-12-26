@@ -13,7 +13,7 @@ import {
   ReferenceLine, ResponsiveContainer,
 } from 'recharts';
 import type { TooltipPayloadEntry } from 'recharts';
-import { fmtTime } from '@/lib/format';
+import { fmtTime, getLocale } from '@/lib/format';
 import { ChartTooltip } from '@/components/ui/chart-tooltip';
 import type { Insight } from '@/lib/insights';
 
@@ -27,7 +27,7 @@ function VolumeTooltip({ active, payload }: { active?: boolean; payload?: readon
   let weekLabelStr = t('volumeTab.tooltip.weekLabel', { date: d.label });
   if (d.week_start) {
     const date = new Date(d.week_start.endsWith('Z') ? d.week_start : d.week_start + 'Z');
-    weekLabelStr = t('volumeTab.tooltip.weekLabel', { date: date.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' }) });
+    weekLabelStr = t('volumeTab.tooltip.weekLabel', { date: date.toLocaleDateString(getLocale(), { day: '2-digit', month: '2-digit', year: 'numeric' }) });
   }
   const rows = [
     { label: t('volumeTab.tooltip.cycling'), value: fmtTime(d.Radfahren * 60), color: BRAND_STRONG },
@@ -40,9 +40,9 @@ function VolumeTooltip({ active, payload }: { active?: boolean; payload?: readon
   return <ChartTooltip active={active} label={weekLabelStr} rows={rows} />;
 }
 
-function weekLabel(dateStr: string): string {
+function weekLabel(dateStr: string, locale: string): string {
   const d = new Date(dateStr.endsWith('Z') ? dateStr : dateStr + 'Z');
-  return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' });
+  return d.toLocaleDateString(locale, { day: '2-digit', month: '2-digit' });
 }
 
 function calcStats(data: WeeklyVolume[]) {
@@ -136,9 +136,11 @@ export function VolumeTab() {
     return firstActiveIdx > 0 ? allData.slice(firstActiveIdx) : allData;
   }, [allData, showAll]);
 
+  // Als Abhängigkeit nötig: die Wochen-Labels hängen von der Sprache ab
+  const locale = getLocale();
   const chartData = useMemo(() => {
     const base = viewData.map(w => ({
-      label: weekLabel(w.week_start),
+      label: weekLabel(w.week_start, locale),
       week_start: w.week_start,
       weeks_ago: w.weeks_ago,
       Radfahren: w.ride_minutes,
@@ -152,7 +154,7 @@ export function VolumeTab() {
       const avg = window.reduce((s, x) => s + x.total, 0) / window.length;
       return { ...w, Trend: Math.round(avg) };
     });
-  }, [viewData, config.volume_trend_weeks]);
+  }, [viewData, config.volume_trend_weeks, locale]);
 
   const stats = useMemo(() => calcStats(viewData), [viewData]);
   const insights = useMemo(
@@ -188,7 +190,7 @@ export function VolumeTab() {
               <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" vertical={false} />
               <XAxis
                 dataKey="week_start"
-                tickFormatter={weekLabel}
+                tickFormatter={d => weekLabel(d, locale)}
                 tick={{ fontSize: 10 }}
                 interval={Math.max(0, Math.floor(chartData.length / 20) - 1)}
                 angle={chartData.length > 30 ? -45 : 0}

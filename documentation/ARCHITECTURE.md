@@ -36,6 +36,7 @@ WattLoom/
 │   ├── database.py          # SQLite schema, init_db() with additive migrations
 │   ├── paths.py             # data/resource paths for dev, Docker (WATTLOOM_DATA_DIR) and frozen build
 │   ├── demo_mode.py         # demo mode: switches db_connection() to a freshly generated data/demo.db
+│   ├── demo_translations.py # English names for the demo data
 │   ├── cache.py             # minimal thread-safe in-process cache (get_or_set / invalidate, generation guard)
 │   ├── cache_warmup.py      # warms best_by_distance/heatmap/zone_distribution in a daemon thread (started via lifespan)
 │   ├── spa.py               # index.html response (never cached, pages and API share paths)

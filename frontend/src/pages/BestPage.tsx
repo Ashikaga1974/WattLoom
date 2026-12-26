@@ -5,7 +5,7 @@ import { api, type Activity, type BestByDistanceBucket } from '@/lib/api';
 import { PageHeader } from '@/components/ui/page-header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
-import { fmtDate } from '@/lib/format';
+import { fmtDate, getLocale } from '@/lib/format';
 import { rideTitleWithDevice } from '@/lib/activity-display';
 
 interface Category {
@@ -26,7 +26,7 @@ function fmtTime(s: number | null): string {
 
 function fmtDate2(d: string | null): string {
   if (!d) return '';
-  return new Date(d.endsWith('Z') ? d : d + 'Z').toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+  return new Date(d.endsWith('Z') ? d : d + 'Z').toLocaleDateString(getLocale(), { day: '2-digit', month: '2-digit', year: 'numeric' });
 }
 
 const RANK_SYMBOLS = ['🥇', '🥈', '🥉', '4.', '5.'];
