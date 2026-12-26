@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.4.1 – 2026-12-26
+
+- Yearly review: elevation gain and calories now show the actual totals (previously only the number of rides was counted)
+- Reloading a page in the Docker and Windows versions no longer fails with "Unexpected token"
+- Repeated Strava ZIP imports keep the name, photo and active/inactive status of your bikes
+- Deleting a bike component now asks for confirmation
+- Missing translations for chain maintenance added; outdated texts about re-import, database reset and map colors corrected
+
 ## v1.4.0 – 2026-12-09
 
 - Segment details: efforts from the current year are highlighted in the efforts table
