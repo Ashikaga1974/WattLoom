@@ -1,80 +1,53 @@
-# WattLoom Cycling
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="res/banner-dark.svg">
+    <img src="res/banner-light.svg" alt="WattLoom Cycling – Deine ganze Strava-Historie, auf deinem eigenen Rechner." width="100%">
+  </picture>
+</p>
 
-> 🇬🇧 [English README](README.md)
+<p align="center">Importiere deinen Strava-ZIP-Export und werte jede Fahrt aus. Kein API-Schlüssel, keine Cloud, kein Abo.</p>
 
-**Local-first Strava-Analytics für Radfahrer.**
+<p align="center"><b><a href="#loslegen">Loslegen</a></b> · <a href="documentation/manual/WattLoom-Benutzerhandbuch.pdf">Benutzerhandbuch</a> · <a href="#vergleich">Vergleich</a> · <a href="#dokumentation">Dokumentation</a> · <a href="README.md">English</a></p>
 
-Analysiere deine komplette Strava-Historie lokal – ohne Strava-API-Zugriff, ohne Cloud-Upload.
-Einfach den ZIP-Export herunterladen, importieren, fertig.
+<p align="center">
+  <a href="https://github.com/Ashikaga1974/WattLoom/releases/latest"><img src="https://img.shields.io/github/v/release/Ashikaga1974/WattLoom?label=release&color=a35b41" alt="Release"></a>
+  <img src="https://img.shields.io/badge/l%C3%A4uft%20auf-Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-555" alt="Windows, Linux, macOS">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/Lizenz-AGPL--3.0-555" alt="AGPL-3.0"></a>
+</p>
 
 ![Demo](res/demo.gif)
 
-⭐ **Features**
-📊 Trainingsanalyse · 🚴 Bike-Management · 🌦 Wetter & Performance · 🏆 PRs & Best Efforts ·
-🗺 Strecken & Heatmap · 🔒 100 % lokal
+## Fragen, die WattLoom beantwortet
 
-![Stack](https://img.shields.io/badge/Backend-FastAPI%20%2B%20SQLite-blue)
-![Stack](https://img.shields.io/badge/Frontend-React%2019%20%2B%20Vite%20%2B%20shadcn%2Fui-orange)
-![Platform](https://img.shields.io/badge/Platform-Linux%20%2F%20macOS-lightgrey)
-![License](https://img.shields.io/badge/License-AGPL--3.0-green)
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/buellsunited)
+### Bin ich heute frisch genug für eine harte Einheit?
 
----
+<img src="documentation/screenshots/question-form.png" alt="Formkurve mit Fitness, Müdigkeit und Form" width="52%" align="right">
 
-### Warum WattLoom Cycling?
+Die Formkurve vergleicht deine Fitness mit deiner Müdigkeit und sagt dir in einem Satz, wo du stehst.
+Sie rechnet mit der Herzfrequenz, du brauchst also keinen Powermeter.
 
-**Keine API.**
-Strava-ZIP-Export importieren, fertig.
+<br clear="all">
 
-**Keine Cloud.**
-Deine Aktivitäten bleiben auf deinem eigenen Rechner.
+### Wann ist meine Kette fällig?
 
-**Kein Abo.**
-Komplett Open Source (AGPL-3.0) – kein Lizenzschlüssel, nie.
+<img src="documentation/screenshots/question-wear.png" alt="Verschleißbalken für Mantel, Bremsbeläge und Kette" width="52%" align="left">
 
-**Ein Dashboard.**
-Training, Performance, Wetter und Bike-Wartung an einem Ort.
+Jedes Teil hat einen eigenen Verschleißbalken und ein geschätztes Wechseldatum. WattLoom verwaltet auch
+dein Teilelager und zeigt, was jedes Rad pro 100 km kostet.
 
-### Vergleich mit bestehenden Lösungen
+<br clear="all">
 
-| | WattLoom Cycling | Strava | GoldenCheetah | Intervals.icu |
-|---|---|---|---|---|
-| Lokale Daten | ✅ | ❌ | ✅ | ❌ |
-| Strava-API nötig | ❌ | — | optional | optional |
-| Cloud-Account nötig | ❌ | ✅ | ❌ | ✅ |
-| Web-UI | ✅ | ✅ | ❌ (Desktop-App) | ✅ |
-| Open Source | ✅ | ❌ | ✅ | ❌ |
+### Werde ich an meinem Hausberg schneller?
 
-Der Funktionsumfang der anderen Tools ändert sich laufend – dazu bitte deren aktuelle Doku
-prüfen. WattLoom bringt mit: Bike-Wartung (Verschleiß, Teilelager, Kosten pro km) und
-Wetteranalyse für jede Fahrt, beides kostenlos.
+<img src="documentation/screenshots/question-segment.png" alt="Eigener Strecken-Abschnitt auf der Karte mit Rangliste" width="52%" align="right">
 
+Markiere einen beliebigen Abschnitt auf der Karte. WattLoom findet jede Fahrt, die ihn enthält, und
+sortiert deine Durchgänge nach Zeit.
 
----
+<br clear="all">
 
-## Screenshots
-
-<table>
-  <tr>
-    <td width="50%"><a href="documentation/screenshots/dashboard.png"><img src="documentation/screenshots/dashboard.png" alt="Dashboard"></a><br><sub>Dashboard</sub></td>
-    <td width="50%"><a href="documentation/screenshots/activitieslist.png"><img src="documentation/screenshots/activitieslist.png" alt="Aktivitätsliste"></a><br><sub>Aktivitätsliste</sub></td>
-  </tr>
-  <tr>
-    <td width="50%"><a href="documentation/screenshots/activitiesdetails.png"><img src="documentation/screenshots/activitiesdetails.png" alt="Aktivitätsdetail mit Speed-farbiger Karte"></a><br><sub>Aktivitätsdetail mit Speed-farbiger Karte</sub></td>
-    <td width="50%"><a href="documentation/screenshots/form.png"><img src="documentation/screenshots/form.png" alt="Form & Fitness (PMC)"></a><br><sub>Form & Fitness (PMC)</sub></td>
-  </tr>
-  <tr>
-    <td width="50%"><a href="documentation/screenshots/segments.png"><img src="documentation/screenshots/segments.png" alt="Eigenes Segment mit allen Durchgängen"></a><br><sub>Eigenes Segment mit allen Durchgängen</sub></td>
-    <td width="50%"><a href="documentation/screenshots/weather.png"><img src="documentation/screenshots/weather.png" alt="Wetter & Leistung"></a><br><sub>Wetter & Leistung</sub></td>
-  </tr>
-  <tr>
-    <td width="50%"><a href="documentation/screenshots/bikes.png"><img src="documentation/screenshots/bikes.png" alt="Bikes & Komponenten-Verschleiß"></a><br><sub>Bikes & Komponenten-Verschleiß</sub></td>
-  </tr>
-</table>
-
----
-
-## Features
+<details>
+<summary><b>Alle Funktionen</b></summary>
 
 | Bereich | Was es kann |
 |---------|-------------|
@@ -85,75 +58,116 @@ Wetteranalyse für jede Fahrt, beides kostenlos.
 | **Strecken** | Heatmap aller Tracks, ähnliche Fahrten über echte Streckenübereinstimmung finden, eigene Segmente mit Vergleich aller Durchgänge |
 | **Wetter** | Speed vs. Temperatur und Wind, Wetterverlauf über alle Jahre (kostenlos über Open-Meteo) |
 | **Bikes** | Verschleiß je Komponente, Wartungsliste, Teilelager, Unterhaltskosten pro 100 km, Bike-Vergleich |
-| **Übersichten** | „Was hat sich verändert?“-Vergleich der letzten 30/90/365 Tage, Jahresfortschritt mit Prognose, Jahresvergleich, Kalender, Werktag vs. Wochenende, Kalorien, „Wrapped"-Jahresrückblick |
+| **Übersichten** | „Was hat sich verändert?“-Vergleich der letzten 30/90/365 Tage, Jahresfortschritt mit Prognose, Jahresvergleich, Kalender, Werktag vs. Wochenende, Kalorien, „Wrapped“-Jahresrückblick |
 | **Import** | Strava-ZIP-Export plus einzelne FIT/TCX/GPX-Dateien (z. B. direkt von der Uhr) |
 | **Sonstiges** | Optionale Betablocker-HF-Korrektur, Oberfläche auf Deutsch/Englisch, helles/dunkles Design |
 
-Wie jeder Wert berechnet wird – und welche Werte Schätzungen sind – steht in
-[CALCULATIONS.md](documentation/CALCULATIONS.md) (Englisch).
+</details>
 
----
+<details>
+<summary><b>Weitere Screenshots</b></summary>
+
+<table>
+  <tr>
+    <td width="50%"><a href="documentation/screenshots/dashboard.png"><img src="documentation/screenshots/dashboard.png" alt="Dashboard"></a><br><sub>Dashboard</sub></td>
+    <td width="50%"><a href="documentation/screenshots/activitieslist.png"><img src="documentation/screenshots/activitieslist.png" alt="Aktivitätsliste"></a><br><sub>Aktivitätsliste</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="documentation/screenshots/activitiesdetails.png"><img src="documentation/screenshots/activitiesdetails.png" alt="Fahrt mit Karte, nach Tempo eingefärbt"></a><br><sub>Fahrt mit Karte, nach Tempo eingefärbt</sub></td>
+    <td width="50%"><a href="documentation/screenshots/form.png"><img src="documentation/screenshots/form.png" alt="Form & Fitness (PMC)"></a><br><sub>Form & Fitness (PMC)</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="documentation/screenshots/segments.png"><img src="documentation/screenshots/segments.png" alt="Eigener Strecken-Abschnitt mit allen Durchgängen"></a><br><sub>Eigener Strecken-Abschnitt mit allen Durchgängen</sub></td>
+    <td width="50%"><a href="documentation/screenshots/weather.png"><img src="documentation/screenshots/weather.png" alt="Wetter & Leistung"></a><br><sub>Wetter & Leistung</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="documentation/screenshots/bikes.png"><img src="documentation/screenshots/bikes.png" alt="Bikes & Komponenten-Verschleiß"></a><br><sub>Bikes & Komponenten-Verschleiß</sub></td>
+  </tr>
+</table>
+
+</details>
+
+Wie jeder Wert berechnet wird und welche Werte Schätzungen sind, steht in
+[CALCULATIONS.md](documentation/CALCULATIONS.md) (Englisch).
 
 ## Loslegen
 
-### Docker (empfohlen)
+### Windows
+
+`WattLoom-windows.zip` aus dem [neuesten Release](https://github.com/Ashikaga1974/WattLoom/releases/latest) herunterladen, an beliebiger
+Stelle entpacken und `WattLoom.exe` starten. Der Browser öffnet sich automatisch auf
+**http://localhost:8000**.
+
+<details>
+<summary><b>Ordner und automatischer Import</b></summary>
+
+- Deine Daten liegen unter `%APPDATA%\WattLoom\data`, nicht im Programmordner, und bleiben deshalb bei Updates erhalten.
+- Den Strava-Export-ZIP in den Ordner `download\` neben `WattLoom.exe` legen.
+- FIT/TCX/GPX-Dateien im Ordner `sync\` neben `WattLoom.exe` (z. B. von der Companion-App der Uhr
+  abgelegt) werden automatisch importiert, solange WattLoom läuft.
+
+</details>
+
+<details>
+<summary><b>Update von v1.1.1 oder älter</b></summary>
+
+Diese Versionen haben `data\` neben der `.exe` abgelegt. Vor dem ersten Start der neuen Version entweder
+über den alten Ordner entpacken oder den alten `data\`-Ordner neben die neue `WattLoom.exe` kopieren.
+Beim ersten Start wird er einmalig nach `%APPDATA%\WattLoom\data` verschoben (der alte Ordner bleibt
+als `data.migrated-<Datum>` liegen).
+
+</details>
+
+### Docker
 
 Voraussetzung: [Docker Desktop](https://www.docker.com/products/docker-desktop/) (Windows/macOS) oder
 Docker Engine mit Compose-Plugin (Linux).
 
 ```bash
+git clone https://github.com/Ashikaga1974/WattLoom.git
+cd WattLoom
 docker compose up --build
 ```
 
-**http://localhost:8000** öffnen. Deine Daten liegen im lokalen Ordner `wattloom-data/` und
-bleiben über Container-Neustarts erhalten. Den Strava-Export-ZIP nach `wattloom-data/download/` legen.
+Danach **http://localhost:8000** öffnen.
 
-Der Port ist standardmäßig nur an `127.0.0.1` gebunden, WattLoom ist also nur von diesem Rechner
-aus erreichbar. Für Zugriff von anderen Geräten im LAN mit
-`WATTLOOM_BIND=0.0.0.0 docker compose up --build` starten.
-
-### Windows (Desktop-Version)
-
-`WattLoom-windows.zip` aus den [Releases](https://github.com/Ashikaga1974/WattLoom/releases)
-herunterladen, an beliebiger Stelle entpacken und `WattLoom.exe` starten – der Browser öffnet
-sich automatisch auf **http://localhost:8000**.
-
-- Deine Daten liegen unter `%APPDATA%\WattLoom\data`, nicht im Programmordner – sie bleiben bei Updates erhalten.
-- Den Strava-Export-ZIP in den Ordner `download\` neben `WattLoom.exe` legen.
-- Automatischer Import: FIT/TCX/GPX-Dateien im Ordner `sync\` neben `WattLoom.exe` (z.B. von der
-  Companion-App der Uhr abgelegt) werden importiert, solange WattLoom läuft.
-
-**Update von v1.1.1 oder älter:** diese Versionen haben `data\` neben der `.exe` abgelegt. Vor
-dem ersten Start der neuen Version entweder über den alten Ordner entpacken oder den alten
-`data\`-Ordner neben die neue `WattLoom.exe` kopieren. Beim ersten Start wird er einmalig nach
-`%APPDATA%\WattLoom\data` verschoben (der alte Ordner bleibt als `data.migrated-<Datum>` liegen).
+- Deine Daten liegen im lokalen Ordner `wattloom-data/` und bleiben über Container-Neustarts erhalten.
+- Den Strava-Export-ZIP nach `wattloom-data/download/` legen.
+- Standardmäßig ist WattLoom nur von diesem Rechner aus erreichbar. Für andere Geräte im LAN mit
+  `WATTLOOM_BIND=0.0.0.0 docker compose up --build` starten.
 
 ### Aus dem Quellcode (Linux/macOS)
 
-Python ≥ 3.11 und Node.js ≥ 20 – siehe [DEVELOPMENT.md](documentation/DEVELOPMENT.md) (Englisch).
+Python ≥ 3.11 und Node.js ≥ 20, siehe [DEVELOPMENT.md](documentation/DEVELOPMENT.md) (Englisch).
 
-### Daten importieren
+### Fahrten importieren
 
-1. Strava → Einstellungen → Mein Konto → Meine Daten herunterladen → ZIP herunterladen.
-2. ZIP in den Ordner `download/` legen (bei Docker/Windows siehe oben).
-3. Beim ersten Start fragt ein Einrichtungsassistent Profil und erstes Rad ab. Danach die ZIP auf
-   der Seite **Import** einlesen. Dort lassen sich auch einzelne FIT/TCX/GPX-Dateien importieren.
+1. In Strava unter Einstellungen → Mein Konto → Meine Daten herunterladen die ZIP herunterladen.
+2. Die ZIP in den Ordner `download` legen (bei Windows/Docker siehe oben).
+3. WattLoom starten, den kurzen Einrichtungsassistenten ausfüllen und den Import auf der Seite **Import**
+   starten. Dort lassen sich auch einzelne FIT/TCX/GPX-Dateien importieren.
 
-**Testen ohne Strava-Export:** Möchtest du WattLoom ausprobieren, ohne eigene Daten zu importieren? Schalte unter **Einstellungen → Demo-Modus** auf einen realistischen Beispieldatensatz um. Deine eigenen Daten bleiben unberührt und sind nach dem Ausschalten wieder da.
-
----
+Kein Export zur Hand? Mit **Einstellungen → Demo-Modus** kannst du dich mit Beispieldaten umsehen. Deine
+eigenen Daten bleiben unberührt und sind nach dem Ausschalten wieder da.
 
 ## Sicherheitshinweis
 
-WattLoom Cycling ist eine **Single-User-Anwendung für den lokalen Gebrauch**: keine
-Authentifizierung, keine Benutzerverwaltung. Das ist eine bewusste Design-Entscheidung, solange
-folgende Regel gilt:
+> [!WARNING]
+> WattLoom hat keine Anmeldung, weil es für eine Person am eigenen Rechner gebaut ist. **Niemals ins offene
+> Internet stellen**: Port 8000 (bzw. 5173) nicht öffentlich freigeben. Für Fernzugriff einen VPN-Tunnel wie
+> WireGuard oder Tailscale nutzen. Im eigenen, vertrauenswürdigen LAN dürfen deine Geräte zugreifen.
 
-- **Niemals ins offene Internet stellen** – Port 8000 (bzw. 5173) nicht öffentlich freigeben.
-- Für Fernzugriff einen **VPN-Tunnel** (z. B. WireGuard, Tailscale) ins eigene LAN nutzen.
-- Im eigenen, vertrauenswürdigen LAN darf WattLoom für die eigenen Geräte erreichbar sein.
+## Vergleich
 
----
+| | WattLoom Cycling | Strava | GoldenCheetah | Intervals.icu |
+|---|---|---|---|---|
+| Lokale Daten | ✅ | ❌ | ✅ | ❌ |
+| Läuft ohne Strava-API | ✅ | — | ✅ | ✅ |
+| Läuft ohne Cloud-Account | ✅ | ❌ | ✅ | ❌ |
+| Web-UI | ✅ | ✅ | ❌ (Desktop-App) | ✅ |
+| Open Source | ✅ | ❌ | ✅ | ❌ |
+
+Der Funktionsumfang der anderen Tools ändert sich laufend, dazu bitte deren aktuelle Doku prüfen.
 
 ## Dokumentation
 
@@ -169,17 +183,11 @@ Das Benutzerhandbuch gibt es auf Deutsch und Englisch, die technische Dokumentat
 | [Mitwirken](CONTRIBUTING.de.md) | Bugs melden, Feature-Wünsche, Pull Requests |
 | [Changelog](CHANGELOG.md) | Release-Historie |
 
----
-
 ## Unterstützen
 
-WattLoom Cycling ist kostenlos und Open Source, entwickelt und gepflegt in meiner Freizeit. Wenn es dir
-nützt, freue ich mich über eine Unterstützung – sie ist aber nie Voraussetzung. Kein Feature wird
-jemals hinter einer Bezahlschranke landen.
-
-[![Buy Me a Coffee](https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png)](https://buymeacoffee.com/buellsunited)
-
----
+WattLoom ist kostenlos und Open Source, entwickelt und gepflegt in meiner Freizeit. Kein Feature wird jemals
+hinter einer Bezahlschranke landen. Wenn es dir nützt, kannst du mir
+[einen Kaffee ausgeben](https://buymeacoffee.com/buellsunited).
 
 ## Lizenz
 

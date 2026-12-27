@@ -1,57 +1,70 @@
-# WattLoom Cycling
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="res/banner-dark.en.svg">
+    <img src="res/banner-light.en.svg" alt="WattLoom Cycling – Your whole Strava history, on your own computer." width="100%">
+  </picture>
+</p>
 
-> 🇩🇪 [Deutsche README](README.de.md)
+<p align="center">Import your Strava ZIP export and explore every ride. No API key, no cloud, no subscription.</p>
 
-**Local-first Strava analytics for cyclists.**
+<p align="center"><b><a href="#getting-started">Get started</a></b> · <a href="documentation/manual/WattLoom-User-Manual.pdf">User manual</a> · <a href="#how-it-compares">Comparison</a> · <a href="#documentation">Documentation</a> · <a href="README.de.md">Deutsch</a></p>
 
-Analyze your complete Strava history locally – without Strava API access, without cloud upload.
-Just download the ZIP export, import it, done.
+<p align="center">
+  <a href="https://github.com/Ashikaga1974/WattLoom/releases/latest"><img src="https://img.shields.io/github/v/release/Ashikaga1974/WattLoom?label=release&color=a35b41" alt="Release"></a>
+  <img src="https://img.shields.io/badge/runs%20on-Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-555" alt="Windows, Linux, macOS">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-555" alt="AGPL-3.0"></a>
+</p>
 
 ![Demo](res/demo.en.gif)
 
-⭐ **Features**
-📊 Training analytics · 🚴 Bike management · 🌦 Weather & performance · 🏆 PRs & best efforts ·
-🗺 Routes & heatmap · 🔒 100% local
+## Questions it answers
 
-![Stack](https://img.shields.io/badge/Backend-FastAPI%20%2B%20SQLite-blue)
-![Stack](https://img.shields.io/badge/Frontend-React%2019%20%2B%20Vite%20%2B%20shadcn%2Fui-orange)
-![Platform](https://img.shields.io/badge/Platform-Linux%20%2F%20macOS-lightgrey)
-![License](https://img.shields.io/badge/License-AGPL--3.0-green)
-[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/buellsunited)
+### Am I fresh enough to go hard today?
 
----
+<img src="documentation/screenshots/en/question-form.png" alt="Form curve with fitness, fatigue and form" width="52%" align="right">
 
-### Why WattLoom Cycling?
+The form curve compares your fitness with your fatigue and says in one sentence where you stand. It works
+from heart rate, so you don't need a power meter.
 
-**No API.**
-Import your Strava ZIP export.
+<br clear="all">
 
-**No cloud.**
-Your activities stay on your own machine.
+### When is my chain due?
 
-**No subscription.**
-Fully open source (AGPL-3.0) – no license key, ever.
+<img src="documentation/screenshots/en/question-wear.png" alt="Wear bars for tires, brake pads and chain" width="52%" align="left">
 
-**One dashboard.**
-Training, performance, weather, and bike maintenance in one place.
+Every part has its own wear bar and an estimated replacement date. WattLoom also tracks spare parts and
+what each bike costs per 100 km.
 
-### Comparison with existing solutions
+<br clear="all">
 
-| | WattLoom Cycling | Strava | GoldenCheetah | Intervals.icu |
-|---|---|---|---|---|
-| Local data | ✅ | ❌ | ✅ | ❌ |
-| Strava API required | ❌ | — | optional | optional |
-| Cloud account required | ❌ | ✅ | ❌ | ✅ |
-| Web UI | ✅ | ✅ | ❌ (desktop app) | ✅ |
-| Open source | ✅ | ❌ | ✅ | ❌ |
+### Am I getting faster on my home climb?
 
-Feature sets of the other tools change over time – check their current documentation. What
-WattLoom brings out of the box: bike maintenance (wear, parts stock, cost per km) and weather
-analysis for every ride, both free.
+<img src="documentation/screenshots/en/question-segment.png" alt="Custom segment on the map with ranked efforts" width="52%" align="right">
 
----
+Mark any stretch on the map. WattLoom finds every ride that covers it and ranks your efforts.
 
-## Screenshots
+<br clear="all">
+
+<details>
+<summary><b>All features</b></summary>
+
+| Area | What it does |
+|------|---------------|
+| **Dashboard** | Latest ride, training form (TSB/CTL/ATL), training goals, wear warnings, new personal records, KPIs, distance and volume charts |
+| **Activities** | Rides and workouts with filters; detail view with map, elevation/speed/HR profiles, weather, photos, estimated power |
+| **Training load** | Form curve (CTL/ATL/TSB, hrTSS), HR zones, 80/20 training distribution, fitness fingerprint score |
+| **Performance** | Best efforts per distance (5–70 km), pace trend, aerobic efficiency, HR curve, cadence |
+| **Routes** | Heatmap of all tracks, find similar rides by real track overlap, custom segments with all your efforts compared |
+| **Weather** | Speed vs. temperature and wind, weather timeline over all years (free via Open-Meteo) |
+| **Bikes** | Wear tracking per component, maintenance queue, parts inventory, maintenance cost per 100 km, bike comparison |
+| **Overviews** | "What changed?" comparison of the last 30/90/365 days, year progress and forecast, year comparison, calendar, weekday vs. weekend, calories, "Wrapped" year in review |
+| **Import** | Strava ZIP export plus single FIT/TCX/GPX files (e.g. straight from your watch) |
+| **Other** | Optional beta-blocker HR correction, UI in German/English, light/dark mode |
+
+</details>
+
+<details>
+<summary><b>More screenshots</b></summary>
 
 <table>
   <tr>
@@ -71,87 +84,88 @@ analysis for every ride, both free.
   </tr>
 </table>
 
----
+</details>
 
-## Features
-
-| Area | What it does |
-|------|---------------|
-| **Dashboard** | Latest ride, training form (TSB/CTL/ATL), training goals, wear warnings, new personal records, KPIs, distance and volume charts |
-| **Activities** | Rides and workouts with filters; detail view with map, elevation/speed/HR profiles, weather, photos, estimated power |
-| **Training load** | Form curve (CTL/ATL/TSB, hrTSS), HR zones, 80/20 training distribution, fitness fingerprint score |
-| **Performance** | Best efforts per distance (5–70 km), pace trend, aerobic efficiency, HR curve, cadence |
-| **Routes** | Heatmap of all tracks, find similar rides by real track overlap, custom segments with all your efforts compared |
-| **Weather** | Speed vs. temperature and wind, weather timeline over all years (free via Open-Meteo) |
-| **Bikes** | Wear tracking per component, maintenance queue, parts inventory, maintenance cost per 100 km, bike comparison |
-| **Overviews** | "What changed?" comparison of the last 30/90/365 days, year progress and forecast, year comparison, calendar, weekday vs. weekend, calories, "Wrapped" year in review |
-| **Import** | Strava ZIP export plus single FIT/TCX/GPX files (e.g. straight from your watch) |
-| **Other** | Optional beta-blocker HR correction, UI in German/English, light/dark mode |
-
-How each value is calculated – and which values are estimates – is documented in
+How each value is calculated, and which values are estimates, is documented in
 [CALCULATIONS.md](documentation/CALCULATIONS.md).
-
----
 
 ## Getting started
 
-### Docker (recommended)
+### Windows
+
+Download `WattLoom-windows.zip` from the [latest release](https://github.com/Ashikaga1974/WattLoom/releases/latest), extract it anywhere and
+start `WattLoom.exe`. The browser opens automatically on **http://localhost:8000**.
+
+<details>
+<summary><b>Folders and automatic import</b></summary>
+
+- Your data lives in `%APPDATA%\WattLoom\data`, not in the program folder, so it survives updates.
+- Put your Strava export ZIP in the `download\` folder next to `WattLoom.exe`.
+- FIT/TCX/GPX files placed in the `sync\` folder next to `WattLoom.exe` (e.g. by your watch's
+  companion app) are imported automatically while WattLoom is running.
+
+</details>
+
+<details>
+<summary><b>Updating from v1.1.1 or older</b></summary>
+
+These versions stored `data\` next to the `.exe`. Before starting the new version for the first time,
+either extract it over the old folder or copy the old `data\` folder next to the new `WattLoom.exe`.
+On first start it is moved to `%APPDATA%\WattLoom\data` once (the old folder is kept as
+`data.migrated-<date>`).
+
+</details>
+
+### Docker
 
 Requires [Docker Desktop](https://www.docker.com/products/docker-desktop/) (Windows/macOS) or
 Docker Engine with the Compose plugin (Linux).
 
 ```bash
+git clone https://github.com/Ashikaga1974/WattLoom.git
+cd WattLoom
 docker compose up --build
 ```
 
-Open **http://localhost:8000**. Your data lives in the local `wattloom-data/` folder and
-survives container restarts. Put your Strava export ZIP in `wattloom-data/download/`.
+Then open **http://localhost:8000**.
 
-By default the port is bound to `127.0.0.1` only, so WattLoom is reachable from this computer
-alone. To use it from other devices in your LAN, start it with
-`WATTLOOM_BIND=0.0.0.0 docker compose up --build`.
-
-### Windows (desktop build)
-
-Download `WattLoom-windows.zip` from the [Releases](https://github.com/Ashikaga1974/WattLoom/releases),
-extract it anywhere and start `WattLoom.exe` – the browser opens automatically on
-**http://localhost:8000**.
-
-- Your data lives in `%APPDATA%\WattLoom\data`, not in the program folder – it survives updates.
-- Put your Strava export ZIP in the `download\` folder next to `WattLoom.exe`.
-- Automatic import: FIT/TCX/GPX files placed in the `sync\` folder next to `WattLoom.exe`
-  (e.g. by your watch's companion app) are imported while WattLoom is running.
-
-**Updating from v1.1.1 or older:** these versions stored `data\` next to the `.exe`. Before
-starting the new version for the first time, either extract it over the old folder or copy
-the old `data\` folder next to the new `WattLoom.exe`. On first start it is moved to
-`%APPDATA%\WattLoom\data` once (the old folder is kept as `data.migrated-<date>`).
+- Your data lives in the local `wattloom-data/` folder and survives container restarts.
+- Put your Strava export ZIP in `wattloom-data/download/`.
+- By default, WattLoom is reachable from this computer only. To use it from other devices in your LAN,
+  start it with `WATTLOOM_BIND=0.0.0.0 docker compose up --build`.
 
 ### From source (Linux/macOS)
 
-Python ≥ 3.11 and Node.js ≥ 20 – see [DEVELOPMENT.md](documentation/DEVELOPMENT.md).
+Python ≥ 3.11 and Node.js ≥ 20, see [DEVELOPMENT.md](documentation/DEVELOPMENT.md).
 
-### Import your data
+### Import your rides
 
-1. Strava → Settings → My Account → Download your data → download the ZIP.
-2. Put the ZIP in the `download/` folder (see above for Docker/Windows).
-3. On first start, a setup wizard asks for your profile and first bike. Then import the ZIP on the
-   **Import** page. Single FIT/TCX/GPX files can be imported there as well.
+1. In Strava, go to Settings → My Account → Download your data and download the ZIP.
+2. Put the ZIP in the `download` folder (see above for Windows/Docker).
+3. Start WattLoom, fill in the short setup wizard, then run the import on the **Import** page. Single
+   FIT/TCX/GPX files can be imported there as well.
 
-**Testing without Strava data:** Want to try out WattLoom without an export? Switch to a realistic sample dataset under **Settings → Demo mode**. Your own data stays untouched and is back as soon as you switch it off.
-
----
+No export at hand? Turn on **Settings → Demo mode** to look around with sample data. Your own data stays
+untouched and is back as soon as you switch it off.
 
 ## Security note
 
-WattLoom Cycling is a **single-user application for local use**: no authentication, no user
-management. That's a deliberate design choice, as long as you follow this rule:
+> [!WARNING]
+> WattLoom has no login, because it is built for one person on their own machine. **Never expose it to the
+> open internet**: don't forward port 8000 (or 5173) publicly. For remote access, use a VPN such as
+> WireGuard or Tailscale. Inside your own trusted LAN, your own devices may use it.
 
-- **Never expose it to the open internet** – don't forward port 8000 (or 5173) publicly.
-- For remote access, use a **VPN** (e.g. WireGuard, Tailscale) into your own LAN.
-- Inside your own trusted LAN, it's fine to make it reachable for your own devices.
+## How it compares
 
----
+| | WattLoom Cycling | Strava | GoldenCheetah | Intervals.icu |
+|---|---|---|---|---|
+| Local data | ✅ | ❌ | ✅ | ❌ |
+| Works without Strava API | ✅ | — | ✅ | ✅ |
+| Works without cloud account | ✅ | ❌ | ✅ | ❌ |
+| Web UI | ✅ | ✅ | ❌ (desktop app) | ✅ |
+| Open source | ✅ | ❌ | ✅ | ❌ |
+
+Feature sets of the other tools change over time, so check their current documentation.
 
 ## Documentation
 
@@ -165,16 +179,10 @@ management. That's a deliberate design choice, as long as you follow this rule:
 | [Contributing](CONTRIBUTING.md) | Bug reports, feature requests, pull requests |
 | [Changelog](CHANGELOG.md) | Release history |
 
----
-
 ## Support
 
-WattLoom Cycling is free and open source, developed and maintained in my spare time. If it's useful to
-you, a contribution is welcome — but never required. No feature will ever be paywalled.
-
-[![Buy Me a Coffee](https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png)](https://buymeacoffee.com/buellsunited)
-
----
+WattLoom is free and open source, developed and maintained in my spare time. No feature will ever be
+paywalled. If it is useful to you, you can [buy me a coffee](https://buymeacoffee.com/buellsunited).
 
 ## License
 
