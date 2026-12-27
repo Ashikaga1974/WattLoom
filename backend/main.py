@@ -35,7 +35,7 @@ async def lifespan(_app: FastAPI):
     cache_warmup.disable()
 
 
-app = FastAPI(title="WattLoom Cycling API", version="1.4.2", lifespan=lifespan)
+app = FastAPI(title="WattLoom Cycling API", version="1.5.0", lifespan=lifespan)
 # Swagger/ReDoc/OpenAPI-Schema werden direkt im Browser aufgerufen – der SPA-Navigations-
 # Fallback weiter unten darf sie nicht auf index.html umbiegen.
 _API_DOCS_PATHS = tuple(p for p in (app.docs_url, app.redoc_url, app.openapi_url) if p)
