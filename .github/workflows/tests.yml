@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-  # Vom Windows-Build vor dem Release aufgerufen, damit kein Tag auf kaputtem Stand gebaut wird
+  # Vom Release-Build vor dem Release aufgerufen, damit kein Tag auf kaputtem Stand gebaut wird
   workflow_call:
 
 # Neuer Push auf denselben Branch/PR macht den älteren Lauf überflüssig

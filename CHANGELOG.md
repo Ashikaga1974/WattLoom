@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Linux download: `WattLoom-linux-x86_64.tar.gz` runs without Python, Node.js or Docker (glibc 2.35 or newer). Data is stored in `~/.local/share/WattLoom/data` and survives updates
+
 ## v1.5.0 – 2026-12-27
 
 - Update check: a link next to the version number in the sidebar shows when a new release is available. WattLoom asks GitHub once a day; turn it off or check right away under Settings → Updates. Nothing is installed automatically

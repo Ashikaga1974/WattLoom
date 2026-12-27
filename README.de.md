@@ -118,6 +118,24 @@ als `data.migrated-<Datum>` liegen).
 
 </details>
 
+### Linux
+
+`WattLoom-linux-x86_64.tar.gz` aus dem [neuesten Release](https://github.com/Ashikaga1974/WattLoom/releases/latest) herunterladen, dann:
+
+```bash
+tar -xzf WattLoom-linux-x86_64.tar.gz
+cd WattLoom
+./WattLoom
+```
+
+Der Browser öffnet sich automatisch auf **http://localhost:8000**. Beenden mit `Strg+C` im Terminal.
+
+- Läuft auf 64-Bit-Systemen (Intel/AMD) ab glibc 2.35, z. B. Arch/CachyOS, Fedora, Ubuntu ab 22.04 und Debian ab 12.
+  Python und Node.js sind nicht nötig.
+- Deine Daten liegen unter `~/.local/share/WattLoom/data`, nicht im Programmordner, und bleiben deshalb bei Updates erhalten.
+- Den Strava-Export-ZIP in den Ordner `download/` neben dem Programm legen. FIT/TCX/GPX-Dateien in `sync/`
+  werden automatisch importiert, solange WattLoom läuft. Beide Ordner entstehen beim ersten Start.
+
 ### Docker
 
 Voraussetzung: [Docker Desktop](https://www.docker.com/products/docker-desktop/) (Windows/macOS) oder
@@ -143,7 +161,7 @@ Python ≥ 3.11 und Node.js ≥ 20, siehe [DEVELOPMENT.md](documentation/DEVELOP
 ### Fahrten importieren
 
 1. In Strava unter Einstellungen → Mein Konto → Meine Daten herunterladen die ZIP herunterladen.
-2. Die ZIP in den Ordner `download` legen (bei Windows/Docker siehe oben).
+2. Die ZIP in den Ordner `download` legen (bei Windows/Linux/Docker siehe oben).
 3. WattLoom starten, den kurzen Einrichtungsassistenten ausfüllen und den Import auf der Seite **Import**
    starten. Dort lassen sich auch einzelne FIT/TCX/GPX-Dateien importieren.
 
@@ -182,7 +200,7 @@ Das Benutzerhandbuch gibt es auf Deutsch und Englisch, die technische Dokumentat
 
 | Dokument | Inhalt |
 |----------|--------|
-| [Benutzerhandbuch (PDF)](documentation/manual/WattLoom-Benutzerhandbuch.pdf) | Schritt-für-Schritt-Anleitung mit Bildern, liegt auch in der Windows-ZIP ([englische Fassung](documentation/manual/WattLoom-User-Manual.pdf)) |
+| [Benutzerhandbuch (PDF)](documentation/manual/WattLoom-Benutzerhandbuch.pdf) | Schritt-für-Schritt-Anleitung mit Bildern, liegt auch in den Downloads für Windows und Linux ([englische Fassung](documentation/manual/WattLoom-User-Manual.pdf)) |
 | [Calculations](documentation/CALCULATIONS.md) | Wie Leistung, Trainingslast, Scores und Bestzeiten berechnet werden |
 | [Development](documentation/DEVELOPMENT.md) | Start aus dem Quellcode, Tests, Builds, Releases |
 | [Architecture](documentation/ARCHITECTURE.md) | Projektstruktur, Datenbankschema, Tech-Stack |

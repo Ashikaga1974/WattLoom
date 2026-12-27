@@ -116,6 +116,24 @@ On first start it is moved to `%APPDATA%\WattLoom\data` once (the old folder is 
 
 </details>
 
+### Linux
+
+Download `WattLoom-linux-x86_64.tar.gz` from the [latest release](https://github.com/Ashikaga1974/WattLoom/releases/latest), then run:
+
+```bash
+tar -xzf WattLoom-linux-x86_64.tar.gz
+cd WattLoom
+./WattLoom
+```
+
+The browser opens automatically on **http://localhost:8000**. Press `Ctrl+C` in the terminal to quit.
+
+- Runs on 64-bit Intel/AMD systems with glibc 2.35 or newer, e.g. Arch/CachyOS, Fedora, Ubuntu 22.04+ and Debian 12+.
+  No Python or Node.js required.
+- Your data lives in `~/.local/share/WattLoom/data`, not in the program folder, so it survives updates.
+- Put your Strava export ZIP in the `download/` folder next to the program. FIT/TCX/GPX files placed in
+  `sync/` are imported automatically while WattLoom is running. Both folders are created on first start.
+
 ### Docker
 
 Requires [Docker Desktop](https://www.docker.com/products/docker-desktop/) (Windows/macOS) or
@@ -141,7 +159,7 @@ Python ≥ 3.11 and Node.js ≥ 20, see [DEVELOPMENT.md](documentation/DEVELOPME
 ### Import your rides
 
 1. In Strava, go to Settings → My Account → Download your data and download the ZIP.
-2. Put the ZIP in the `download` folder (see above for Windows/Docker).
+2. Put the ZIP in the `download` folder (see above for Windows/Linux/Docker).
 3. Start WattLoom, fill in the short setup wizard, then run the import on the **Import** page. Single
    FIT/TCX/GPX files can be imported there as well.
 
@@ -177,7 +195,7 @@ Feature sets of the other tools change over time, so check their current documen
 
 | Document | For |
 |----------|-----|
-| [User manual (PDF)](documentation/manual/WattLoom-User-Manual.pdf) | Step-by-step guide with screenshots, also included in the Windows ZIP ([German version](documentation/manual/WattLoom-Benutzerhandbuch.pdf)) |
+| [User manual (PDF)](documentation/manual/WattLoom-User-Manual.pdf) | Step-by-step guide with screenshots, also included in the Windows and Linux downloads ([German version](documentation/manual/WattLoom-Benutzerhandbuch.pdf)) |
 | [Calculations](documentation/CALCULATIONS.md) | How power, training load, scores and records are computed |
 | [Development](documentation/DEVELOPMENT.md) | Running from source, tests, builds, releases |
 | [Architecture](documentation/ARCHITECTURE.md) | Project structure, database schema, tech stack |

@@ -1,6 +1,6 @@
 # PyInstaller-Spec für die gebündelte Desktop-Version (Windows/Linux/macOS).
 # Bauen: pyinstaller wattloom.spec  (vorher: cd frontend && npm ci && npm run build)
-# Ergebnis liegt in dist/WattLoom/ (bzw. dist/WattLoom.exe unter Windows).
+# Ergebnis liegt in dist/WattLoom/ (Programm: WattLoom bzw. WattLoom.exe).
 import sys
 from pathlib import Path
 

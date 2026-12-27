@@ -1,7 +1,7 @@
 # Development
 
 How to run WattLoom Cycling from source, run the tests, and build releases.
-For using the app via Docker or the Windows build, see the [README](../README.md#getting-started).
+For using the app via Docker or the Windows/Linux build, see the [README](../README.md#getting-started).
 
 ## Prerequisites
 
@@ -128,9 +128,19 @@ Result in `dist/WattLoom/`. `launcher.py` starts uvicorn and opens the browser;
 `requirements-build.txt` pins PyInstaller and its dependencies exactly, so release builds
 are reproducible.
 
-The Windows build runs on GitHub Actions (`.github/workflows/build-windows.yml`), triggered
-manually or by pushing a `v*` tag. It first runs the full test workflow (`tests.yml`, via
-`workflow_call`) and only builds if the tests pass.
+The bundled app keeps its database in the user's data folder (`%APPDATA%\WattLoom\data` on Windows,
+`$XDG_DATA_HOME/WattLoom/data` or `~/.local/share/WattLoom/data` on Linux). To check a build, stop
+any WattLoom running on port 8000 first:
+
+```bash
+python scripts/smoke_test_build.py dist/WattLoom
+```
+
+The Windows and Linux builds run on GitHub Actions (`.github/workflows/build-release.yml`), triggered
+manually (archives as workflow artifacts, no release) or by pushing a `v*` tag. The workflow first runs
+the full test workflow (`tests.yml`, via `workflow_call`), then builds both archives and starts each
+built app once. The release is only created if both succeed. The Linux build uses the oldest available
+Ubuntu runner, because the app needs the same or a newer glibc than the build system.
 
 ## Releases
 
@@ -140,12 +150,12 @@ python scripts/bump_version.py X.Y.Z --notes "..."
 
 Updates the version in `frontend/package.json`, `backend/main.py` and
 `frontend/src/lib/version.ts` and adds a `CHANGELOG.md` section. The script does not commit
-or tag – it prints the matching `git` commands. Pushing the tag starts the Windows build, which
+or tag – it prints the matching `git` commands. Pushing the tag starts the release build, which
 creates the GitHub release with the matching `CHANGELOG.md` section as its description
 (`scripts/changelog_section.py`).
 
 The user manuals in `documentation/manual/` (English and German PDF) are attached to the release
-and copied into the Windows ZIP. The build fails if one of them is missing.
+and copied into the Windows and Linux archives. The build fails if one of them is missing.
 
 Versioning follows SemVer: patch = bugfixes only, minor = new features, major = breaking
 changes (e.g. incompatible data/import format).

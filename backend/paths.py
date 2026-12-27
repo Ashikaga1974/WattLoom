@@ -13,6 +13,7 @@ die nicht verwechselt werden dürfen:
     Ausnahme Windows (ab v1.1.2): DATA_DIR liegt unter %APPDATA%\\WattLoom\\data, damit ein
     Update in einen neuen Ordner die Daten weiter findet; ein altes data/ neben der .exe wird
     beim ersten Start einmalig dorthin migriert (siehe migrate_legacy_data_dir()).
+    Linux genauso, dort unter $XDG_DATA_HOME bzw. ~/.local/share/WattLoom/data.
 Docker: RESOURCE_DIR bleibt der Code-Pfad im Image (schreibgeschützt, wird bei jedem Rebuild
 neu erzeugt), DATA_BASE_DIR wird über WATTLOOM_DATA_DIR auf das gemountete Volume gelegt –
 sonst würde die DB im Container landen und beim nächsten `docker compose up --build` weg sein.
@@ -75,20 +76,38 @@ def migrate_legacy_data_dir(legacy_data_dir: Path, new_data_dir: Path) -> bool:
     return True
 
 
-def _resolve_windows_data_dir(exe_dir: Path) -> Path:
-    """Windows-Build: data/ unter %APPDATA%\\WattLoom statt neben der .exe – sonst startet
-    jede in einen neuen Ordner entpackte Version mit leerer DB (Daten scheinbar weg)."""
+def _use_user_data_dir(exe_dir: Path, user_data_base: Path) -> Path:
+    """Legt data/ ins Nutzerverzeichnis statt neben das Programm – sonst startet jede in einen
+    neuen Ordner entpackte Version mit leerer DB (Daten scheinbar weg)."""
     legacy_data_dir = exe_dir / "data"
-    appdata = os.environ.get("APPDATA")
-    if not appdata:
-        return legacy_data_dir
-    new_data_dir = Path(appdata) / "WattLoom" / "data"
+    new_data_dir = user_data_base / "WattLoom" / "data"
     try:
         migrate_legacy_data_dir(legacy_data_dir, new_data_dir)
     except OSError:
         # Lieber am alten Ort weiterarbeiten als mit einer scheinbar leeren DB starten
         return legacy_data_dir
     return new_data_dir
+
+
+def _resolve_windows_data_dir(exe_dir: Path) -> Path:
+    """Windows-Build: %APPDATA%\\WattLoom\\data, ohne APPDATA neben der .exe."""
+    appdata = os.environ.get("APPDATA")
+    if not appdata:
+        return exe_dir / "data"
+    return _use_user_data_dir(exe_dir, Path(appdata))
+
+
+def _resolve_linux_data_dir(exe_dir: Path) -> Path:
+    """Linux-Build: $XDG_DATA_HOME/WattLoom/data, Standard ~/.local/share/WattLoom/data."""
+    xdg_data_home = os.environ.get("XDG_DATA_HOME", "")
+    # Relative Pfade sind laut XDG-Spezifikation ungültig und zu ignorieren
+    if os.path.isabs(xdg_data_home):
+        return _use_user_data_dir(exe_dir, Path(xdg_data_home))
+    try:
+        home = Path.home()
+    except RuntimeError:
+        return exe_dir / "data"
+    return _use_user_data_dir(exe_dir, home / ".local" / "share")
 
 
 if _FROZEN:
@@ -99,9 +118,11 @@ else:
     DATA_BASE_DIR = Path(_ENV_DATA_DIR) if _ENV_DATA_DIR else RESOURCE_DIR
 
 # download/ bleibt bewusst neben der .exe: dort legt der Nutzer seinen Strava-ZIP selbst ab,
-# im versteckten AppData-Ordner fände er ihn nicht. Nur die dauerhaften Daten ziehen um.
+# im versteckten AppData- bzw. .local-Ordner fände er ihn nicht. Nur die dauerhaften Daten ziehen um.
 if _FROZEN and not _ENV_DATA_DIR and sys.platform == "win32":
     DATA_DIR = _resolve_windows_data_dir(DATA_BASE_DIR)
+elif _FROZEN and not _ENV_DATA_DIR and sys.platform.startswith("linux"):
+    DATA_DIR = _resolve_linux_data_dir(DATA_BASE_DIR)
 else:
     DATA_DIR = DATA_BASE_DIR / "data"
 MEDIA_DIR = DATA_DIR / "media"

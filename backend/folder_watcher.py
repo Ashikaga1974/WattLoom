@@ -4,8 +4,8 @@ Smartwatch-Companion-App in sync/ ablegt, per POST an die laufende
 WattLoom-API. Zwei Betriebsarten:
   - Linux/Dev: eigener systemd-Dienst über scripts/folder_watcher.py, unabhängig vom
     Backend-Prozess (siehe systemd/wattloom-watcher.service).
-  - Gebündelter Build (Windows-.exe): launcher.py startet ihn als Hintergrund-Thread
-    (start_in_background()), da es dort kein systemd gibt.
+  - Gebündelter Build (Windows/Linux): launcher.py startet ihn als Hintergrund-Thread
+    (start_in_background()), da dort kein Dienst eingerichtet ist.
 Backend-Downtime führt zu Retries mit Backoff, nicht zu Datenverlust.
 Bewusst reines Polling (nur Standardbibliothek) statt inotify/ReadDirectoryChangesW –
 läuft dadurch unverändert auf allen Plattformen.

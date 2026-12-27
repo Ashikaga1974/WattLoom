@@ -1,6 +1,6 @@
 # Build-Werkzeuge für die Desktop-Version (PyInstaller), exakt gepinnt inkl. transitiver Pakete –
 # sonst holt der Release-Build bei jedem Tag die jeweils neueste PyInstaller-Version.
-# Updates: Versionen hier anheben, Windows-Build manuell anstoßen und testen.
+# Updates: Versionen hier anheben, Release-Build (build-release.yml) manuell anstoßen und testen.
 -r backend/requirements.txt
 pyinstaller==6.22.2
 pyinstaller-hooks-contrib==2026.6

@@ -1,5 +1,5 @@
 """
-Schreibt den CHANGELOG.md-Abschnitt einer Version in eine Datei – der Windows-Build übergibt ihn
+Schreibt den CHANGELOG.md-Abschnitt einer Version in eine Datei – der Release-Build übergibt ihn
 als Beschreibung an das GitHub-Release (sonst legt action-gh-release ein Release ohne Text an).
 
 Nutzung:

@@ -11,7 +11,7 @@ import webbrowser
 
 import uvicorn
 
-from backend import folder_watcher
+from backend import desktop_env, folder_watcher
 from backend.main import app
 
 HOST = "127.0.0.1"
@@ -27,6 +27,8 @@ def _open_browser() -> None:
 
 
 if __name__ == "__main__":
+    # Vor dem ersten Kindprozess (Browser), sonst erbt er die gebündelten Bibliotheken
+    desktop_env.restore_system_library_path()
     threading.Thread(target=_open_browser, daemon=True).start()
     # Kein systemd im gebündelten Build – Watcher läuft deshalb im selben Prozess mit
     folder_watcher.start_in_background()

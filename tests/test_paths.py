@@ -120,3 +120,40 @@ class TestResolveWindowsDataDir:
         monkeypatch.setattr(paths, "migrate_legacy_data_dir", _raise)
 
         assert paths._resolve_windows_data_dir(tmp_path / "exe") == tmp_path / "exe" / "data"
+
+
+class TestResolveLinuxDataDir:
+    def test_uses_xdg_data_home(self, tmp_path, monkeypatch):
+        monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "xdg"))
+
+        assert paths._resolve_linux_data_dir(tmp_path / "app") == tmp_path / "xdg" / "WattLoom" / "data"
+
+    @pytest.mark.parametrize("xdg_data_home", [None, "", "relative/dir"])
+    def test_defaults_to_local_share(self, tmp_path, monkeypatch, xdg_data_home):
+        if xdg_data_home is None:
+            monkeypatch.delenv("XDG_DATA_HOME", raising=False)
+        else:
+            monkeypatch.setenv("XDG_DATA_HOME", xdg_data_home)
+        monkeypatch.setattr(paths.Path, "home", lambda: tmp_path / "home")
+
+        result = paths._resolve_linux_data_dir(tmp_path / "app")
+
+        assert result == tmp_path / "home" / ".local" / "share" / "WattLoom" / "data"
+
+    def test_moves_data_from_program_folder(self, tmp_path, monkeypatch):
+        monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "xdg"))
+        _make_db(tmp_path / "app" / "data", with_activity=True)
+
+        result = paths._resolve_linux_data_dir(tmp_path / "app")
+
+        assert _has_activity(result / "mybiking.db")
+
+    def test_falls_back_to_program_folder_without_home(self, tmp_path, monkeypatch):
+        monkeypatch.delenv("XDG_DATA_HOME", raising=False)
+
+        def _raise():
+            raise RuntimeError("no home")
+
+        monkeypatch.setattr(paths.Path, "home", _raise)
+
+        assert paths._resolve_linux_data_dir(tmp_path / "app") == tmp_path / "app" / "data"
