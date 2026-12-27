@@ -203,7 +203,10 @@
   }
   .security-box strong { color: var(--text); }
 
+  .table-scroll { overflow-x: auto; }
+
   .install-box {
+    margin: 0;
     background: #0d1117;
     border: 1px solid var(--border);
     border-radius: 10px;
@@ -336,6 +339,7 @@
 <section>
   <div class="wrap">
     <h2>How it compares</h2>
+    <div class="table-scroll">
     <table class="compare">
       <thead>
         <tr>
@@ -367,6 +371,7 @@
         </tr>
       </tbody>
     </table>
+    </div>
   </div>
 </section>
 
@@ -374,7 +379,7 @@
   <div class="wrap">
     <h2>Quick start</h2>
     <p class="section-sub">One process, one port, no external services required.</p>
-    <div class="install-box">
+    <pre class="install-box">
 <span class="comment"># clone the repo and copy your Strava export into the data folder</span>
 git clone https://github.com/Ashikaga1974/WattLoom.git
 cd WattLoom
@@ -385,8 +390,7 @@ mkdir -p wattloom-data/download
 docker compose up --build
 
 <span class="comment"># open the app</span>
-open http://localhost:8000
-    </div>
+open http://localhost:8000</pre>
     <p style="text-align:center; margin-top:18px; color:var(--text-muted);">
       Manual (Python + Node) install and systemd autostart:
       see the <a href="https://github.com/Ashikaga1974/WattLoom#getting-started">full README</a>.
