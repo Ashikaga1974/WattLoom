@@ -562,6 +562,13 @@ export interface WrappedData {
   monthly_km: number[];
 }
 
+export interface UpdateStatus {
+  current: string;
+  latest: string | null;
+  update_available: boolean;
+  url: string | null;
+}
+
 export interface Settings {
   language: string;
   weight_kg: number | null;
@@ -596,6 +603,7 @@ export interface Settings {
   hr_correction_pct: number;
   hr_correction_since: string | null;
   chain_maintenance_km: number;
+  update_check_enabled: number;
   onboarding_completed: number;
 }
 
@@ -930,6 +938,10 @@ export const api = {
   demoMode: () => get<{ active: boolean }>('/system/demo-mode'),
 
   setDemoMode: (active: boolean) => put<{ active: boolean }>('/system/demo-mode', { active }),
+
+  updateStatus: () => get<UpdateStatus>('/system/update-check'),
+
+  checkForUpdate: () => post<UpdateStatus>('/system/update-check', {}),
 
   updateBike: (bikeId: string, name: string): Promise<{ ok: boolean }> =>
     fetch(`${BASE}/bikes/${bikeId}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name }) })

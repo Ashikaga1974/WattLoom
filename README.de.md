@@ -157,6 +157,13 @@ eigenen Daten bleiben unberührt und sind nach dem Ausschalten wieder da.
 > Internet stellen**: Port 8000 (bzw. 5173) nicht öffentlich freigeben. Für Fernzugriff einen VPN-Tunnel wie
 > WireGuard oder Tailscale nutzen. Im eigenen, vertrauenswürdigen LAN dürfen deine Geräte zugreifen.
 
+## Netzwerkzugriffe
+
+WattLoom sendet keine Telemetrie. Die App ruft Open-Meteo für das Wetter zu deinen Fahrten auf, OpenStreetMap
+für die Kartenbilder, unpkg.com für die Kartenmarker und einmal am Tag GitHub, um nach einer neuen Version zu sehen. Wie bei jedem Webzugriff sieht
+GitHub dabei deine IP-Adresse, Fahrtdaten werden nicht übertragen. Abschalten kannst du die Update-Prüfung unter
+**Einstellungen → Updates**.
+
 ## Vergleich
 
 | | WattLoom Cycling | Strava | GoldenCheetah | Intervals.icu |

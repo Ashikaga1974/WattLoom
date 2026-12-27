@@ -44,6 +44,7 @@ WattLoom/
 │   ├── pr_detection.py      # best-effort snapshot diff before/after import → pr_events
 │   ├── segment_matching.py  # matches custom segments against activity tracks
 │   ├── weather.py           # Open-Meteo archive API: fetch_weather(lat, lon, date_utc)
+│   ├── update_check.py      # asks GitHub releases for a newer version (daily, state in config, off in demo mode)
 │   ├── api/
 │   │   ├── activities.py    # /activities/* (list, detail, laps, power patch, similar rides)
 │   │   ├── analytics/       # /analytics/* – overview, pmc (+ fitness fingerprint), best_by_distance, zone_distribution

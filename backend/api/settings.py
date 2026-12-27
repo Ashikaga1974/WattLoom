@@ -56,6 +56,8 @@ _FIELDS: dict[str, tuple[type, object]] = {
     # "Wizard noch nicht durchlaufen" – init_db() setzt das Flag für bereits bestehende
     # Installationen (vorhandene Aktivitäten/Bikes/Config) automatisch auf 1.
     "onboarding_completed":  (int,   0),
+    # Tägliche Anfrage an GitHub, ob es ein neues Release gibt (backend/update_check.py)
+    "update_check_enabled":  (int,   1),
 }
 
 

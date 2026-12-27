@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { APP_VERSION } from '@/lib/version';
+import { useLoadUpdateStatus, useUpdateStatus } from '@/hooks/use-update-check';
 import {
   Sidebar,
   SidebarContent,
@@ -122,6 +123,8 @@ export function AppSidebar() {
   const location = useLocation();
   const { isMobile, setOpenMobile } = useSidebar();
   const p = location.pathname;
+  useLoadUpdateStatus();
+  const updateStatus = useUpdateStatus();
 
   // Untermenüs standardmäßig aufgeklappt, einzeln zuklappbar
   const [expanded, setExpanded] = useState<Record<string, boolean>>(() =>
@@ -244,7 +247,14 @@ export function AppSidebar() {
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
-        <div className="px-3 py-2 text-xs text-muted-foreground">v{APP_VERSION}</div>
+        <div className="flex flex-wrap items-center gap-x-2 px-3 py-2 text-xs text-muted-foreground">
+          <span>v{APP_VERSION}</span>
+          {updateStatus?.update_available && updateStatus.url && (
+            <a href={updateStatus.url} target="_blank" rel="noreferrer" className="font-medium text-primary-strong underline">
+              {t('updateCheck.available', { version: updateStatus.latest })}
+            </a>
+          )}
+        </div>
       </SidebarFooter>
     </Sidebar>
   );

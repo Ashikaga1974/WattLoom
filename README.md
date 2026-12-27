@@ -155,6 +155,12 @@ untouched and is back as soon as you switch it off.
 > open internet**: don't forward port 8000 (or 5173) publicly. For remote access, use a VPN such as
 > WireGuard or Tailscale. Inside your own trusted LAN, your own devices may use it.
 
+## Network access
+
+WattLoom has no telemetry. It contacts Open-Meteo for the weather of your rides, OpenStreetMap for map
+images, unpkg.com for the map markers, and GitHub once a day to see whether a new version is out. As with any web request, GitHub sees your
+IP address; none of your ride data is sent. You can turn the update check off under **Settings → Updates**.
+
 ## How it compares
 
 | | WattLoom Cycling | Strava | GoldenCheetah | Intervals.icu |

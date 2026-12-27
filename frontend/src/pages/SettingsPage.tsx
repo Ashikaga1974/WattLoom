@@ -14,6 +14,7 @@ import { HrCorrectionCard } from './settings/HrCorrectionCard';
 import { DisplayConfigCard } from './settings/DisplayConfigCard';
 import { ResetCard } from './settings/ResetCard';
 import { DemoModeCard } from './settings/DemoModeCard';
+import { UpdateCheckCard } from './settings/UpdateCheckCard';
 import { LogCard } from './settings/LogCard';
 
 export default function SettingsPage() {
@@ -54,6 +55,8 @@ export default function SettingsPage() {
           <AdvancedCard bikes={bikes} />
           <HrCorrectionCard />
           <DisplayConfigCard />
+          {/* Im Demo-Modus ausgeblendet: der Schalter landete nur in der Wegwerf-DB */}
+          {isDemoMode === false && <UpdateCheckCard />}
           <DemoModeCard />
           {/* Zurücksetzen ist im Demo-Modus gesperrt (Backend antwortet 409) */}
           {isDemoMode === false && <ResetCard />}

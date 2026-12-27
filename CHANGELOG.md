@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Update check: a link next to the version number in the sidebar shows when a new release is available. WattLoom asks GitHub once a day; turn it off or check right away under Settings → Updates. Nothing is installed automatically
+
 ## v1.4.2 – 2026-12-26
 
 - User manual in English and German (PDF): attached to every release and included in the Windows ZIP

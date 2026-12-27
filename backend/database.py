@@ -1407,6 +1407,34 @@ def _migration_011_add_component_delete_confirmation(conn) -> None:
     _apply_translation_changes(conn, {}, _TRANSLATION_INSERTS_011)
 
 
+# Update-Prüfung: Karte in den Einstellungen, Hinweis neben der Versionsnummer in der Sidebar
+_TRANSLATION_INSERTS_012 = {
+    ("de", "settings", "updateCheck.title"): "Updates",
+    ("de", "settings", "updateCheck.subtitle"): "Fragt einmal am Tag bei GitHub nach, ob es eine neue Version gibt. Deine Daten werden dabei nicht übertragen. Installiert wird nichts automatisch.",
+    ("de", "settings", "updateCheck.enableLabel"): "Automatisch nach Updates suchen",
+    ("de", "settings", "updateCheck.checkNow"): "Jetzt prüfen",
+    ("de", "settings", "updateCheck.checking"): "Prüfe…",
+    ("de", "settings", "updateCheck.upToDate"): "WattLoom {{version}} ist aktuell.",
+    ("de", "settings", "updateCheck.available"): "Version {{version}} ist verfügbar",
+    ("de", "settings", "updateCheck.failed"): "Prüfung nicht möglich. Besteht eine Internetverbindung?",
+    ("de", "common", "updateCheck.available"): "v{{version}} verfügbar",
+    ("en", "settings", "updateCheck.title"): "Updates",
+    ("en", "settings", "updateCheck.subtitle"): "Asks GitHub once a day whether there is a new version. None of your data is sent. Nothing is installed automatically.",
+    ("en", "settings", "updateCheck.enableLabel"): "Check for updates automatically",
+    ("en", "settings", "updateCheck.checkNow"): "Check now",
+    ("en", "settings", "updateCheck.checking"): "Checking…",
+    ("en", "settings", "updateCheck.upToDate"): "WattLoom {{version}} is up to date.",
+    ("en", "settings", "updateCheck.available"): "Version {{version}} is available",
+    ("en", "settings", "updateCheck.failed"): "Could not check for updates. Are you connected to the internet?",
+    ("en", "common", "updateCheck.available"): "v{{version}} available",
+}
+
+
+def _migration_012_add_update_check_translations(conn) -> None:
+    """Legt die Texte der Update-Prüfung an; bestehende Schlüssel bleiben unangetastet."""
+    _apply_translation_changes(conn, {}, _TRANSLATION_INSERTS_012)
+
+
 # Reihenfolge = Versionsnummer. Nur anhängen, nie umnummerieren oder entfernen – PRAGMA user_version
 # bestehender DBs zeigt auf diese Nummern.
 _MIGRATIONS = [
@@ -1421,6 +1449,7 @@ _MIGRATIONS = [
     (9, _migration_009_add_chain_maintenance_translations),
     (10, _migration_010_correct_outdated_texts),
     (11, _migration_011_add_component_delete_confirmation),
+    (12, _migration_012_add_update_check_translations),
 ]
 
 

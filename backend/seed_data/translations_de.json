@@ -806,6 +806,9 @@
     "demoBanner": {
       "text": "Demo-Modus: Du siehst Beispieldaten, nicht deine eigenen.",
       "disable": "Ausschalten"
+    },
+    "updateCheck": {
+      "available": "v{{version}} verfügbar"
     }
   },
   "dashboard": {
@@ -1706,6 +1709,16 @@
       "activeHint": "Aktiv: Du siehst gerade Beispieldaten. Import ist gesperrt. Änderungen landen nur in den Beispieldaten und werden beim nächsten Einschalten verworfen.",
       "genericError": "Umschalten fehlgeschlagen",
       "importBlocked": "Im Demo-Modus ist der Import gesperrt. Schalte den Demo-Modus in den Einstellungen aus, um deine eigenen Daten zu importieren."
+    },
+    "updateCheck": {
+      "title": "Updates",
+      "subtitle": "Fragt einmal am Tag bei GitHub nach, ob es eine neue Version gibt. Deine Daten werden dabei nicht übertragen. Installiert wird nichts automatisch.",
+      "enableLabel": "Automatisch nach Updates suchen",
+      "checkNow": "Jetzt prüfen",
+      "checking": "Prüfe…",
+      "upToDate": "WattLoom {{version}} ist aktuell.",
+      "available": "Version {{version}} ist verfügbar",
+      "failed": "Prüfung nicht möglich. Besteht eine Internetverbindung?"
     }
   },
   "speedtrend": {

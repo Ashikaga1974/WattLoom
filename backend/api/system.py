@@ -1,12 +1,13 @@
 """
 Endpunkte, die nichts mit fachlichen Daten zu tun haben: das Server-Log für den
 "Protokoll"-Tab in den Einstellungen (Settings → Protokoll → Button "Abrufen", bewusst kein
-automatisches Polling) und der Demo-Modus-Schalter (siehe backend/demo_mode.py).
+automatisches Polling), der Demo-Modus-Schalter (siehe backend/demo_mode.py) und die
+Update-Prüfung (siehe backend/update_check.py).
 """
-from fastapi import APIRouter
+from fastapi import APIRouter, Request
 from pydantic import BaseModel
 
-from backend import demo_mode
+from backend import demo_mode, update_check
 from backend.api.errors import api_error
 from backend.api.importer import is_import_running
 from backend.paths import LOG_FILE
@@ -45,3 +46,16 @@ def set_demo_mode(body: DemoModeUpdate):
     else:
         demo_mode.disable()
     return {"active": demo_mode.is_active()}
+
+
+@router.get("/update-check")
+def get_update_status(request: Request):
+    return update_check.get_status(request.app.version)
+
+
+@router.post("/update-check")
+def check_for_update(request: Request):
+    try:
+        return update_check.check_now(request.app.version)
+    except update_check.UpdateCheckError as exc:
+        raise api_error(502, "update_check_failed", f"Update-Prüfung fehlgeschlagen: {exc}") from exc
