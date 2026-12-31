@@ -1,10 +1,12 @@
 import logging
 import threading
 import sys
-from fastapi import APIRouter, Depends, File, Form, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
+from pydantic import BaseModel
 
-from backend import demo_mode
+from backend import demo_mode, folder_import_log
 from backend.api.errors import api_error
+from backend.importer.errors import DuplicateActivityError
 
 router = APIRouter(prefix="/import", tags=["import"])
 logger = logging.getLogger(__name__)
@@ -227,6 +229,37 @@ def import_status():
         }
 
 
+class FolderLogAcknowledge(BaseModel):
+    until: str
+
+
+@router.get("/folder-log")
+def get_folder_log() -> dict:
+    """Ergebnisse der automatischen Importe aus sync/. Im Demo-Modus leer: Die Einträge verweisen
+    auf Aktivitäten der echten DB."""
+    if demo_mode.is_active():
+        return {"recent": [], "open_failures": []}
+    return folder_import_log.get_overview()
+
+
+@router.post("/folder-log/acknowledge", dependencies=[Depends(_reject_in_demo_mode)])
+def acknowledge_folder_log(body: FolderLogAcknowledge) -> dict:
+    """Blendet die offenen Fehlschläge bis zum angegebenen Zeitstempel aus."""
+    folder_import_log.acknowledge(body.until)
+    return folder_import_log.get_overview()
+
+
+def _single_import_error(error: ValueError) -> HTTPException:
+    """Fehler eines Einzelimports als API-Fehler. Dubletten bekommen einen eigenen Code samt
+    Verweis auf die vorhandene Aktivität. Status bleibt 400: 409 heißt für den Ordner-Watcher
+    "später erneut versuchen" (Demo-Modus)."""
+    if not isinstance(error, DuplicateActivityError):
+        return api_error(400, "import_failed", str(error))
+    exc = api_error(400, "already_imported", str(error))
+    exc.detail |= {"activity_id": error.activity_id, "is_ride": error.is_ride}
+    return exc
+
+
 @router.post("/fit-file", dependencies=[Depends(_reject_in_demo_mode)])
 async def import_fit_file(
     file: UploadFile = File(...),
@@ -251,7 +284,7 @@ async def import_fit_file(
             baseline = snapshot(conn)
             result = import_single_fit(conn, data, bike_id or None)
     except ValueError as e:
-        raise api_error(400, "import_failed", str(e))
+        raise _single_import_error(e)
 
     logger.info("FIT-Import: %s (activity %s, is_ride=%s)", file.filename, result["activity_id"], result["is_ride"])
 
@@ -349,7 +382,7 @@ async def import_tcx_file(
             baseline = snapshot(conn)
             result = import_single_tcx(conn, data, bike_id or None)
     except ValueError as e:
-        raise api_error(400, "import_failed", str(e))
+        raise _single_import_error(e)
 
     logger.info("TCX-Import: %s (activity %s, is_ride=%s)", file.filename, result["activity_id"], result["is_ride"])
 
@@ -386,7 +419,7 @@ async def import_gpx_file(
             baseline = snapshot(conn)
             result = import_single_gpx(conn, data, bike_id or None)
     except ValueError as e:
-        raise api_error(400, "import_failed", str(e))
+        raise _single_import_error(e)
 
     logger.info("GPX-Import: %s (activity %s, is_ride=%s)", file.filename, result["activity_id"], result["is_ride"])
 

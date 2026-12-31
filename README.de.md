@@ -104,7 +104,7 @@ Stelle entpacken und `WattLoom.exe` starten. Der Browser öffnet sich automatisc
 - Deine Daten liegen unter `%APPDATA%\WattLoom\data`, nicht im Programmordner, und bleiben deshalb bei Updates erhalten.
 - Den Strava-Export-ZIP in den Ordner `download\` neben `WattLoom.exe` legen.
 - FIT/TCX/GPX-Dateien im Ordner `sync\` neben `WattLoom.exe` (z. B. von der Companion-App der Uhr
-  abgelegt) werden automatisch importiert, solange WattLoom läuft.
+  abgelegt) werden automatisch importiert, solange WattLoom läuft. Das Ergebnis steht auf der Import-Seite.
 
 </details>
 

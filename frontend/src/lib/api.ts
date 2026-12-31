@@ -562,6 +562,20 @@ export interface WrappedData {
   monthly_km: number[];
 }
 
+export interface FolderImportEntry {
+  at: string;
+  filename: string;
+  status: 'imported' | 'duplicate' | 'failed';
+  message: string | null;
+  activity_id: number | null;
+  is_ride: boolean | null;
+}
+
+export interface FolderImportOverview {
+  recent: FolderImportEntry[];
+  open_failures: FolderImportEntry[];
+}
+
 export interface UpdateStatus {
   current: string;
   latest: string | null;
@@ -809,6 +823,11 @@ export const api = {
 
   importStatus: () =>
     get<{ status: string; log: string[]; zip_name: string | null }>('/import/status'),
+
+  folderImports: () => get<FolderImportOverview>('/import/folder-log'),
+
+  acknowledgeFolderImports: (until: string) =>
+    post<FolderImportOverview>('/import/folder-log/acknowledge', { until }),
 
   resetDb: () =>
     fetch(`${BASE}/import/reset`, { method: 'POST' })

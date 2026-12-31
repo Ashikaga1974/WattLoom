@@ -6,7 +6,7 @@ import urllib.error
 
 import pytest
 
-from backend import folder_watcher
+from backend import folder_import_log, folder_watcher
 
 
 @pytest.fixture
@@ -17,6 +17,9 @@ def sync_dir(tmp_path, monkeypatch):
     monkeypatch.setattr(folder_watcher, "SYNC_DIR", sync)
     monkeypatch.setattr(folder_watcher, "IMPORTED_DIR", sync / "imported")
     monkeypatch.setattr(folder_watcher, "FAILED_DIR", sync / "failed")
+    # Sonst landen Test-Einträge im echten Protokoll
+    monkeypatch.setattr(folder_import_log, "LOG_PATH", tmp_path / "log.json")
+    monkeypatch.setattr(folder_import_log, "ACK_PATH", tmp_path / "ack.json")
     # Sonst fragt _poll_once() ein evtl. lokal laufendes Backend nach dem Demo-Modus
     monkeypatch.setattr(folder_watcher, "_is_demo_mode", lambda: False)
     return sync
@@ -79,6 +82,26 @@ class TestImportFile:
 
         assert folder_watcher._import_file(path, None) is True
         assert (sync_dir / "failed" / "ride.tcx").exists()
+
+        failure = folder_import_log.get_overview()["open_failures"][0]
+        assert (failure["filename"], failure["message"]) == ("ride.tcx", None)
+
+    def test_duplicate_moves_to_imported(self, sync_dir, monkeypatch):
+        """Schon vorhandene Aktivität ist kein Fehler – die Datei darf nicht in failed/ landen."""
+        detail = {"code": "already_imported", "message": "doppelt", "activity_id": -7, "is_ride": False}
+
+        def _duplicate(*args, **kwargs):
+            raise urllib.error.HTTPError("u", 400, "bad", {}, io.BytesIO(json.dumps({"detail": detail}).encode()))
+
+        monkeypatch.setattr(folder_watcher.urllib.request, "urlopen", _duplicate)
+        path = _write_old(sync_dir / "ride.fit")
+
+        assert folder_watcher._import_file(path, None) is True
+        assert (sync_dir / "imported" / "ride.fit").exists()
+        assert not (sync_dir / "failed").exists()
+        overview = folder_import_log.get_overview()
+        assert overview["open_failures"] == []
+        assert (overview["recent"][0]["status"], overview["recent"][0]["activity_id"]) == ("duplicate", -7)
 
     def test_conflict_keeps_file_for_retry(self, sync_dir, monkeypatch):
         """409 = Demo-Modus aktiv – Datei ist nicht kaputt und darf nicht nach failed/."""

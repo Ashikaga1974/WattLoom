@@ -10,6 +10,7 @@ from typing import Any
 
 import fitparse
 
+from backend.importer.errors import DuplicateActivityError
 from backend.importer.fit import _SafeProcessor, _val, import_fit, read_fit_device
 from backend.importer.sport_codes import is_ride_sport, lookup_sport_code, sport_code_label_de, to_sport_code
 from backend.utils import haversine_m, moving_time_from_track_points
@@ -188,10 +189,7 @@ def _import_as_workout(
     # Duplikat-Check in other_activities
     dup = conn.execute("SELECT id FROM other_activities WHERE id = ?", (activity_id,)).fetchone()
     if dup:
-        start_label = start_date[:16].replace("T", " ")
-        raise ValueError(
-            f"Aktivität vom {start_label} UTC bereits importiert (ID {activity_id})"
-        )
+        raise DuplicateActivityError(activity_id, start_date, is_ride=False)
 
     sub_sport_raw = _val(session_msg, "sub_sport")
     sub_sport_str = str(sub_sport_raw).lower().replace(" ", "_") if sub_sport_raw else ""
@@ -238,10 +236,7 @@ def _import_as_workout(
 def _check_duplicate(conn: sqlite3.Connection, activity_id: int, start_date: str) -> None:
     dup = conn.execute("SELECT id FROM activities WHERE id = ?", (activity_id,)).fetchone()
     if dup:
-        start_label = start_date[:16].replace("T", " ")
-        raise ValueError(
-            f"Aktivität vom {start_label} UTC bereits importiert (ID {activity_id})"
-        )
+        raise DuplicateActivityError(activity_id, start_date, is_ride=True)
 
 
 def _fill_distance_if_missing(conn: sqlite3.Connection, activity_id: int) -> None:

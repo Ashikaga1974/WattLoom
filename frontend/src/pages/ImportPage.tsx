@@ -5,6 +5,7 @@ import { useDemoMode } from '@/hooks/use-demo-mode';
 import { Card, CardContent } from '@/components/ui/card';
 import { PageHeader } from '@/components/ui/page-header';
 import { ImportZipCard } from './settings/ImportZipCard';
+import { FolderImportCard } from './settings/FolderImportCard';
 import { FitImportCard } from './settings/FitImportCard';
 import { TcxImportCard } from './settings/TcxImportCard';
 import { GpxImportCard } from './settings/GpxImportCard';
@@ -98,6 +99,7 @@ export default function ImportPage() {
             onStartImport={doStartImport}
             onCancelConfirm={() => setImportConfirm(false)}
           />
+          <FolderImportCard />
           <FitImportCard bikes={bikes} />
           <TcxImportCard bikes={bikes} />
           <GpxImportCard bikes={bikes} />

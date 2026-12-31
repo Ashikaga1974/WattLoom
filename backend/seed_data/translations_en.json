@@ -809,6 +809,10 @@
     },
     "updateCheck": {
       "available": "v{{version}} available"
+    },
+    "folderImportBanner": {
+      "text": "Files from the sync folder that were not imported: {{number}}",
+      "details": "View details"
     }
   },
   "dashboard": {
@@ -1719,6 +1723,18 @@
       "upToDate": "WattLoom {{version}} is up to date.",
       "available": "Version {{version}} is available",
       "failed": "Could not check for updates. Are you connected to the internet?"
+    },
+    "folderImport": {
+      "title": "Imports from the sync folder",
+      "subtitle": "WattLoom processed these files automatically from the “sync” folder.",
+      "statusImported": "Imported",
+      "statusDuplicate": "Already imported",
+      "statusFailed": "Failed",
+      "open": "Open activity →",
+      "unreadable": "The file could not be read. It is probably damaged.",
+      "failedHint": "Failed files are in the “sync/failed” folder. Put them back into “sync” to try again.",
+      "acknowledge": "Got it",
+      "acknowledgeFailed": "Saving failed"
     }
   },
   "speedtrend": {

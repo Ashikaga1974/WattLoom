@@ -20,6 +20,7 @@ import urllib.request
 import uuid
 from pathlib import Path
 
+from backend import folder_import_log
 from backend.paths import SYNC_DIR
 
 logger = logging.getLogger("folder_watcher")
@@ -85,6 +86,32 @@ def _move_to(path: Path, target_dir: Path) -> None:
     path.replace(target_dir / path.name)
 
 
+def _parse_error_detail(body: str) -> dict:
+    """Fehler-Details der API ({"code", "message", …}). Leeres Dict, wenn die Antwort keine hat,
+    z.B. bei einem HTTP 500 durch eine beschädigte Datei."""
+    try:
+        detail = json.loads(body).get("detail")
+    except (ValueError, AttributeError):
+        return {}
+    return detail if isinstance(detail, dict) else {}
+
+
+def _handle_rejected(path: Path, status_code: int, body: str) -> None:
+    """Dublette → imported/ (die Aktivität ist ja vorhanden), alles andere → failed/."""
+    detail = _parse_error_detail(body)
+    message = detail.get("message")
+    if detail.get("code") == "already_imported":
+        logger.info("Schon vorhanden: %s (%s)", path.name, message)
+        _move_to(path, IMPORTED_DIR)
+        folder_import_log.record(
+            path.name, folder_import_log.STATUS_DUPLICATE, message, detail.get("activity_id"), detail.get("is_ride")
+        )
+        return
+    logger.error("Import fehlgeschlagen für %s (HTTP %s): %s", path.name, status_code, body)
+    _move_to(path, FAILED_DIR)
+    folder_import_log.record(path.name, folder_import_log.STATUS_FAILED, message)
+
+
 def _import_file(path: Path, bike_id: str | None) -> bool:
     """True = erfolgreich importiert oder endgültig fehlgeschlagen (Datei behandelt). False = Backend nicht erreichbar (Retry später)."""
     endpoint = _EXT_TO_ENDPOINT[path.suffix.lower()]
@@ -97,6 +124,12 @@ def _import_file(path: Path, bike_id: str | None) -> bool:
             result = json.loads(resp.read())
         logger.info("Importiert: %s -> activity %s", path.name, result.get("activity_id"))
         _move_to(path, IMPORTED_DIR)
+        folder_import_log.record(
+            path.name,
+            folder_import_log.STATUS_IMPORTED,
+            activity_id=result.get("activity_id"),
+            is_ride=result.get("is_ride"),
+        )
         return True
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode(errors="replace")
@@ -104,8 +137,7 @@ def _import_file(path: Path, bike_id: str | None) -> bool:
             # Demo-Modus wurde gerade eingeschaltet – Datei liegen lassen, nicht als fehlgeschlagen verschieben
             logger.info("%s: Backend nimmt gerade keine Importe an (%s) – später erneut", path.name, detail)
             return False
-        logger.error("Import fehlgeschlagen für %s (HTTP %s): %s", path.name, exc.code, detail)
-        _move_to(path, FAILED_DIR)
+        _handle_rejected(path, exc.code, detail)
         return True
     except urllib.error.URLError as exc:
         logger.warning("Backend nicht erreichbar (%s) – %s wird erneut versucht", exc, path.name)

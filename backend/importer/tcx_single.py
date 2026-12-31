@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from lxml import etree
 
 from backend.importer.tcx import NS, _float, _int, _text, import_tcx, read_tcx_device
+from backend.importer.errors import DuplicateActivityError
 from backend.importer.sport_codes import is_ride_sport, sport_code_label_de, to_sport_code
 from backend.utils import moving_time_from_track_points
 
@@ -130,7 +131,7 @@ def _import_as_ride(
 ) -> dict:
     dup = conn.execute("SELECT id FROM activities WHERE id = ?", (activity_id,)).fetchone()
     if dup:
-        raise ValueError(f"Aktivität vom {start_date[:16].replace('T', ' ')} UTC bereits importiert (ID {activity_id})")
+        raise DuplicateActivityError(activity_id, start_date, is_ride=True)
 
     avg_speed = (total_distance / total_time) if (total_distance and total_time) else None
     activity_name = f"Radfahrt {local_date}{device_hint}"
@@ -204,7 +205,7 @@ def _import_as_workout(
 ) -> dict:
     dup = conn.execute("SELECT id FROM other_activities WHERE id = ?", (activity_id,)).fetchone()
     if dup:
-        raise ValueError(f"Aktivität vom {start_date[:16].replace('T', ' ')} UTC bereits importiert (ID {activity_id})")
+        raise DuplicateActivityError(activity_id, start_date, is_ride=False)
 
     sport_code = to_sport_code(sport_lower)
     activity_name = f"{sport_code_label_de(sport_code)} {local_date}{device_hint}"

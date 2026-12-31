@@ -78,7 +78,7 @@ WattLoom/
 ├── scripts/                 # bump_version.py, folder_watcher.py (systemd entry point), maintenance scripts
 ├── data/                    # SQLite DB, media, bike images, backups (created at runtime)
 ├── download/                # place the Strava export ZIP here
-└── sync/                    # auto-import folder for FIT/TCX/GPX (backend/folder_watcher.py)
+└── sync/                    # auto-import folder for FIT/TCX/GPX (backend/folder_watcher.py); results are logged to data/folder_imports.json
 ```
 
 ## Database schema

@@ -1435,6 +1435,40 @@ def _migration_012_add_update_check_translations(conn) -> None:
     _apply_translation_changes(conn, {}, _TRANSLATION_INSERTS_012)
 
 
+# Ordner-Importe: Karte auf der Import-Seite, Banner bei fehlgeschlagenen Dateien
+_TRANSLATION_INSERTS_013 = {
+    ("de", "settings", "folderImport.title"): "Importe aus dem Sync-Ordner",
+    ("de", "settings", "folderImport.subtitle"): "Diese Dateien hat WattLoom automatisch aus dem Ordner „sync“ verarbeitet.",
+    ("de", "settings", "folderImport.statusImported"): "Importiert",
+    ("de", "settings", "folderImport.statusDuplicate"): "Schon vorhanden",
+    ("de", "settings", "folderImport.statusFailed"): "Fehlgeschlagen",
+    ("de", "settings", "folderImport.open"): "Aktivität öffnen →",
+    ("de", "settings", "folderImport.unreadable"): "Die Datei konnte nicht gelesen werden. Vermutlich ist sie beschädigt.",
+    ("de", "settings", "folderImport.failedHint"): "Fehlgeschlagene Dateien liegen im Ordner „sync/failed“. Lege sie zurück in „sync“, um es noch einmal zu versuchen.",
+    ("de", "settings", "folderImport.acknowledge"): "Verstanden",
+    ("de", "settings", "folderImport.acknowledgeFailed"): "Speichern fehlgeschlagen",
+    ("de", "common", "folderImportBanner.text"): "Nicht importierte Dateien aus dem Sync-Ordner: {{number}}",
+    ("de", "common", "folderImportBanner.details"): "Details ansehen",
+    ("en", "settings", "folderImport.title"): "Imports from the sync folder",
+    ("en", "settings", "folderImport.subtitle"): "WattLoom processed these files automatically from the “sync” folder.",
+    ("en", "settings", "folderImport.statusImported"): "Imported",
+    ("en", "settings", "folderImport.statusDuplicate"): "Already imported",
+    ("en", "settings", "folderImport.statusFailed"): "Failed",
+    ("en", "settings", "folderImport.open"): "Open activity →",
+    ("en", "settings", "folderImport.unreadable"): "The file could not be read. It is probably damaged.",
+    ("en", "settings", "folderImport.failedHint"): "Failed files are in the “sync/failed” folder. Put them back into “sync” to try again.",
+    ("en", "settings", "folderImport.acknowledge"): "Got it",
+    ("en", "settings", "folderImport.acknowledgeFailed"): "Saving failed",
+    ("en", "common", "folderImportBanner.text"): "Files from the sync folder that were not imported: {{number}}",
+    ("en", "common", "folderImportBanner.details"): "View details",
+}
+
+
+def _migration_013_add_folder_import_translations(conn) -> None:
+    """Legt die Texte der Ordner-Import-Anzeige an; bestehende Schlüssel bleiben unangetastet."""
+    _apply_translation_changes(conn, {}, _TRANSLATION_INSERTS_013)
+
+
 # Reihenfolge = Versionsnummer. Nur anhängen, nie umnummerieren oder entfernen – PRAGMA user_version
 # bestehender DBs zeigt auf diese Nummern.
 _MIGRATIONS = [
@@ -1450,6 +1484,7 @@ _MIGRATIONS = [
     (10, _migration_010_correct_outdated_texts),
     (11, _migration_011_add_component_delete_confirmation),
     (12, _migration_012_add_update_check_translations),
+    (13, _migration_013_add_folder_import_translations),
 ]
 
 

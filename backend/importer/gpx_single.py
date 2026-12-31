@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from lxml import etree
 
 from backend.importer.gpx import NS, _attr_float, _text_str, _text_float, _text_int, import_gpx, read_gpx_device
+from backend.importer.errors import DuplicateActivityError
 from backend.importer.sport_codes import is_ride_sport, sport_code_label_de, to_sport_code
 from backend.utils import MOVING_THRESHOLD_MS as _MOVING_THRESHOLD_MS
 from backend.utils import haversine_m
@@ -176,7 +177,7 @@ def _import_as_ride(
 ) -> dict:
     dup = conn.execute("SELECT id FROM activities WHERE id = ?", (activity_id,)).fetchone()
     if dup:
-        raise ValueError(f"Aktivität vom {start_date[:16].replace('T', ' ')} UTC bereits importiert (ID {activity_id})")
+        raise DuplicateActivityError(activity_id, start_date, is_ride=True)
 
     dist    = stats["distance_m"]
     moving  = stats["moving_time_s"]
@@ -241,7 +242,7 @@ def _import_as_workout(
 ) -> dict:
     dup = conn.execute("SELECT id FROM other_activities WHERE id = ?", (activity_id,)).fetchone()
     if dup:
-        raise ValueError(f"Aktivität vom {start_date[:16].replace('T', ' ')} UTC bereits importiert (ID {activity_id})")
+        raise DuplicateActivityError(activity_id, start_date, is_ride=False)
 
     with conn:
         conn.execute("""

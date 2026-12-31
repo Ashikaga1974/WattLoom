@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Automatic import: the Import page now lists the files WattLoom picked up from the `sync` folder and their result. A banner appears when a file could not be imported
+- Files in the `sync` folder whose activity already exists are no longer treated as errors; they are moved to `sync/imported` instead of `sync/failed`
+
 ## v1.6.0 – 2026-12-27
 
 - Linux download: `WattLoom-linux-x86_64.tar.gz` runs without Python, Node.js or Docker (glibc 2.35 or newer). Data is stored in `~/.local/share/WattLoom/data` and survives updates
