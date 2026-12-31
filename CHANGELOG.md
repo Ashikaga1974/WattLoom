@@ -1,7 +1,9 @@
 # Changelog
 
-## Unreleased
+## v1.7.0 – 2026-12-31
 
+- Totals now include workouts: number of activities and training time on the dashboard, active days and monthly overview in the calendar, training time in the period comparison and the year in review – each split into rides and workouts. Distance, elevation, speed and averages remain ride-only
+- Dashboard: "Recent activities" now also lists workouts
 - Workouts can now be deleted, both in the workout list and on the workout detail page (previously only rides)
 - Fixed: the workout detail page and the calendar and form tooltips showed the internal sport code (e.g. `strength_training`) instead of the translated name
 
