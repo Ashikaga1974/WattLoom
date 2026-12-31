@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v1.6.1 – 2026-12-31
 
 - Automatic import: the Import page now lists the files WattLoom picked up from the `sync` folder and their result. A banner appears when a file could not be imported
 - Files in the `sync` folder whose activity already exists are no longer treated as errors; they are moved to `sync/imported` instead of `sync/failed`
