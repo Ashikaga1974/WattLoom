@@ -10,6 +10,7 @@ import pytest
 import backend.api.activities as activities
 import backend.api.analytics.overview as overview
 import backend.api.analytics.period_comparison as period
+import backend.api.analytics.pmc as pmc
 
 
 @pytest.fixture
@@ -17,7 +18,8 @@ def training_db(db, monkeypatch):
     @contextmanager
     def fake_db_connection():
         yield db
-    for module in (activities, overview, period):
+    # pmc öffnet für die Fitness (CTL) eine eigene Verbindung – ungepatcht läse der Test die echte DB
+    for module in (activities, overview, period, pmc):
         monkeypatch.setattr(module, "db_connection", fake_db_connection)
     return db
 
