@@ -1,13 +1,45 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
-import type { Activity } from '@/lib/api';
-import { fmtKm, fmtDate, fmtSpeed, fmtWeekday } from '@/lib/format';
-import { rideTitle } from '@/lib/activity-display';
+import type { Activity, OtherActivity } from '@/lib/api';
+import { fmtKm, fmtDate, fmtSpeed, fmtTime, fmtWeekday } from '@/lib/format';
+import { rideTitle, workoutTitle } from '@/lib/activity-display';
 import { Skeleton } from '@/components/ui/skeleton';
 
-export function RecentActivitiesList({ activities, loading }: { activities: Activity[]; loading: boolean }) {
-  const { t } = useTranslation('dashboard');
+const MAX_ENTRIES = 5;
+
+interface RecentEntry {
+  key: string;
+  href: string;
+  title: string;
+  date: string;
+  value: string;
+  detail: string | null;
+}
+
+export function RecentActivitiesList({ activities, workouts, loading }: { activities: Activity[]; workouts: OtherActivity[]; loading: boolean }) {
+  const { t } = useTranslation(['dashboard', 'common']);
+
+  const rideEntries: RecentEntry[] = activities.map(a => ({
+    key: `ride-${a.id}`,
+    href: `/activities/${a.id}`,
+    title: rideTitle(a, t),
+    date: a.start_date,
+    value: `${fmtKm(a.distance_m)} km`,
+    detail: a.avg_speed_ms ? `${fmtSpeed(a.avg_speed_ms)} km/h` : null,
+  }));
+  const workoutEntries: RecentEntry[] = workouts.map(w => ({
+    key: `workout-${w.id}`,
+    href: `/workouts/${w.id}`,
+    title: workoutTitle(w, t),
+    date: w.start_date_local,
+    value: fmtTime(w.moving_time_s),
+    detail: t(`common:sport.${w.sport_type}`, { defaultValue: w.sport_type }),
+  }));
+  // Beide Quellen liefern UTC-ISO-Strings, daher genügt der Zeichenkettenvergleich
+  const entries = [...rideEntries, ...workoutEntries]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, MAX_ENTRIES);
 
   return (
     <section>
@@ -22,10 +54,10 @@ export function RecentActivitiesList({ activities, loading }: { activities: Acti
         </div>
       ) : (
         <div className="space-y-1.5">
-          {activities.map((act, i) => (
+          {entries.map((entry, i) => (
             <Link
-              key={act.id}
-              to={`/activities/${act.id}`}
+              key={entry.key}
+              to={entry.href}
               className="flex items-center gap-3 rounded-xl border border-border bg-card px-3 py-3 hover:bg-muted transition-all duration-200 hover:border-primary/40 group"
             >
               {/* farbige Akzent-Linie – leichte Variation über die 5 Einträge */}
@@ -35,23 +67,21 @@ export function RecentActivitiesList({ activities, loading }: { activities: Acti
               />
               <div className="flex-1 min-w-0">
                 <p className="font-semibold text-sm leading-snug truncate group-hover:text-primary-strong transition-colors">
-                  {rideTitle(act, t)}
+                  {entry.title}
                 </p>
                 <p className="text-xs text-muted-foreground">
-                  {fmtWeekday(act.start_date)}, {fmtDate(act.start_date)}
+                  {fmtWeekday(entry.date)}, {fmtDate(entry.date)}
                 </p>
               </div>
               <div className="text-right shrink-0">
-                <p className="font-bold text-sm tabular-nums">{fmtKm(act.distance_m)} km</p>
-                {act.avg_speed_ms && (
-                  <p className="text-xs text-muted-foreground tabular-nums">
-                    {fmtSpeed(act.avg_speed_ms)} km/h
-                  </p>
+                <p className="font-bold text-sm tabular-nums">{entry.value}</p>
+                {entry.detail && (
+                  <p className="text-xs text-muted-foreground tabular-nums">{entry.detail}</p>
                 )}
               </div>
             </Link>
           ))}
-          {activities.length === 0 && (
+          {entries.length === 0 && (
             <p className="text-sm text-muted-foreground px-1">{t('recent.empty')}</p>
           )}
           <Link to="/activities" className="block pt-1 px-1 text-xs text-primary-strong hover:underline">

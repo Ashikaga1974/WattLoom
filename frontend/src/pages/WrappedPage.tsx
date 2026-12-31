@@ -39,7 +39,7 @@ function PctBadge({ pct }: { pct: number }) {
   );
 }
 
-function BigStatCard({ label, value, unit, delta }: { label: string; value: string; unit?: string; delta?: number | null }) {
+function BigStatCard({ label, value, unit, delta, detail }: { label: string; value: string; unit?: string; delta?: number | null; detail?: string }) {
   return (
     <Card>
       <CardHeader className="pb-1">
@@ -51,6 +51,7 @@ function BigStatCard({ label, value, unit, delta }: { label: string; value: stri
           {unit && <span className="text-base font-normal text-muted-foreground ml-1">{unit}</span>}
         </p>
         {delta !== undefined && delta !== null && <PctBadge pct={delta} />}
+        {detail && <p className="mt-1 text-xs text-muted-foreground tabular-nums">{detail}</p>}
       </CardContent>
     </Card>
   );
@@ -189,8 +190,11 @@ export default function WrappedPage() {
         />
         <BigStatCard
           label={t('stats.hours')}
-          value={data.totals.moving_hours.toFixed(1)}
+          value={fmtNum(data.totals.moving_hours + data.totals.workout_hours, 1)}
           unit="h"
+          detail={data.totals.workouts > 0
+            ? t('common:training.hoursSplit', { rides: fmtNum(data.totals.moving_hours, 1), workouts: fmtNum(data.totals.workout_hours, 1) })
+            : undefined}
         />
         <BigStatCard
           label={t('stats.elevation')}

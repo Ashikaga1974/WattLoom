@@ -46,6 +46,9 @@ export interface ActivityStats {
   total_rides: number;
   total_km: number;
   total_moving_s: number;
+  /** Workouts zählen separat – alle übrigen Werte sind reine Radwerte */
+  total_workouts: number;
+  workout_moving_s: number;
   total_elevation_m: number;
   avg_km: number;
   avg_speed_kmh: number;
@@ -269,6 +272,7 @@ export interface OtherActivity {
   id: number;
   name: string | null;
   date: string;
+  start_date_local: string;
   sport_type: string;
   moving_time_s: number;
   calories: number | null;
@@ -546,6 +550,8 @@ export interface WrappedData {
     rides: number;
     distance_km: number;
     moving_hours: number;
+    workouts: number;
+    workout_hours: number;
     elevation_m: number;
     calories: number;
   };
@@ -635,6 +641,8 @@ export interface PeriodSummary {
   rides: number;
   km: number;
   hours: number;
+  workouts: number;
+  workout_hours: number;
   elevation_m: number;
   avg_speed_kmh: number | null;
   hr_rides: number;

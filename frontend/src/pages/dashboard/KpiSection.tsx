@@ -13,11 +13,13 @@ function KpiTile({
   label,
   target,
   unit,
+  detail,
   loading,
 }: {
-  label: string;
+  label?: string;
   target: number;
   unit: string;
+  detail?: string;
   loading: boolean;
 }) {
   const [started, setStarted] = useState(false);
@@ -51,7 +53,8 @@ function KpiTile({
         {fmtNum(animated)}
       </p>
       <p className="text-sm font-semibold text-foreground mt-2">{unit}</p>
-      <p className="text-[11px] text-muted-foreground mt-0.5 uppercase tracking-wider">{label}</p>
+      {label && <p className="text-[11px] text-muted-foreground mt-0.5 uppercase tracking-wider">{label}</p>}
+      {detail && <p className="text-[11px] text-muted-foreground mt-0.5 tabular-nums">{detail}</p>}
     </div>
   );
 }
@@ -69,8 +72,9 @@ export function KpiSection({
   selectedYear: string | null;
   onYearChange: (year: string | null) => void;
 }) {
-  const { t } = useTranslation('dashboard');
-  const hasData = !loading && stats != null && stats.total_rides > 0;
+  const { t } = useTranslation(['dashboard', 'common']);
+  const hasData = !loading && stats != null && stats.total_rides + stats.total_workouts > 0;
+  const hasWorkouts = stats != null && stats.total_workouts > 0;
 
   return (
     <Card className="overflow-hidden p-0 gap-0">
@@ -102,14 +106,25 @@ export function KpiSection({
       {hasData ? (
         <>
           <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-y md:divide-y-0 divide-border mt-3">
-            <KpiTile label={t('kpi.activities')} target={stats.total_rides} unit="Rides" loading={loading} />
+            <KpiTile
+              target={stats.total_rides + stats.total_workouts}
+              unit={t('kpi.activities')}
+              detail={hasWorkouts ? t('common:training.countSplit', { rides: fmtNum(stats.total_rides), workouts: fmtNum(stats.total_workouts) }) : undefined}
+              loading={loading}
+            />
             <KpiTile label={t('kpi.totalDistance')} target={Math.round(stats.total_km)} unit="km" loading={loading} />
-            <KpiTile label={t('kpi.movingTime')} target={Math.round(stats.total_moving_s / 3600)} unit={t('kpi.hours')} loading={loading} />
+            <KpiTile
+              label={t('kpi.movingTime')}
+              target={Math.round((stats.total_moving_s + stats.workout_moving_s) / 3600)}
+              unit={t('kpi.hours')}
+              detail={hasWorkouts ? t('common:training.hoursSplit', { rides: fmtNum(stats.total_moving_s / 3600), workouts: fmtNum(stats.workout_moving_s / 3600) }) : undefined}
+              loading={loading}
+            />
             <KpiTile label={t('kpi.elevation')} target={Math.round(stats.total_elevation_m)} unit="Hm" loading={loading} />
           </div>
 
-          {/* Durchschnitts-Strip */}
-          <div className="grid grid-cols-3 divide-x divide-border border-t border-border">
+          {/* Durchschnitts-Strip: reine Radwerte, ohne Radtouren liefert die API hier null */}
+          {stats.total_rides > 0 && <div className="grid grid-cols-3 divide-x divide-border border-t border-border">
             <div className="flex flex-col items-center py-3 px-4">
               <p className="text-base font-bold text-foreground tabular-nums">{stats.avg_km.toFixed(1)} km</p>
               <p className="text-[11px] text-muted-foreground mt-0.5">{t('kpi.avgRide')}</p>
@@ -138,7 +153,7 @@ export function KpiSection({
                 </>
               )}
             </div>
-          </div>
+          </div>}
         </>
       ) : loading ? (
         <div className="grid grid-cols-2 md:grid-cols-4 mt-3">

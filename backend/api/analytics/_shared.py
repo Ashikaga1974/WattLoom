@@ -80,3 +80,26 @@ def estimate_recovery_hours(conn, duration_s: float | None, avg_hr: float | None
     base_h = _recovery_base_h(conn)
     exponent = _recovery_if_exponent(conn)
     return calc_recovery_hours(hr_tss, if_hr, base_h, exponent)
+
+
+def workout_totals(conn, start: str | None = None, end: str | None = None) -> dict:
+    """
+    Anzahl und Dauer der Workouts (other_activities), damit Gesamtwerte nicht nur Radtouren zählen.
+    @param start ISO-Datum inklusive, None = ohne untere Grenze
+    @param end ISO-Datum exklusive, None = ohne obere Grenze
+    @return {"count": int, "moving_s": int}
+    """
+    row = conn.execute(
+        """
+        SELECT COUNT(*) AS count, COALESCE(SUM(moving_time_s), 0) AS moving_s
+        FROM other_activities
+        WHERE (? IS NULL OR start_date_local >= ?) AND (? IS NULL OR start_date_local < ?)
+        """,
+        (start, start, end, end),
+    ).fetchone()
+    return dict(row)
+
+
+def year_bounds(year: int) -> tuple[str, str]:
+    """Kalenderjahr als halboffener ISO-Bereich [1. Januar, 1. Januar des Folgejahrs)."""
+    return f"{year}-01-01", f"{year + 1}-01-01"

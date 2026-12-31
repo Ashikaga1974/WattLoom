@@ -24,6 +24,8 @@ interface MetricRow {
   previous: number | null;
   format: (v: number) => string;
   polarity: Polarity;
+  /** Teilwert der Zeile darüber – wird eingerückt dargestellt */
+  isSubRow?: boolean;
 }
 
 const POSITIVE_CODES = new Set([
@@ -48,8 +50,10 @@ function fmtEffortTime(totalSeconds: number): string {
 function buildRows(t: TFunction<'progress'>, current: PeriodSummary, previous: PeriodSummary): MetricRow[] {
   const rows: MetricRow[] = [
     { key: 'rides', label: t('changeSummary.metrics.rides'), current: current.rides, previous: previous.rides, format: v => fmtNum(v), polarity: 'neutral' },
+    { key: 'workouts', label: t('changeSummary.metrics.workouts'), current: current.workouts, previous: previous.workouts, format: v => fmtNum(v), polarity: 'neutral' },
     { key: 'km', label: t('changeSummary.metrics.km'), current: current.km, previous: previous.km, format: v => `${fmtNum(v)} km`, polarity: 'neutral' },
-    { key: 'hours', label: t('changeSummary.metrics.hours'), current: current.hours, previous: previous.hours, format: v => `${fmtNum(v, 1)} h`, polarity: 'neutral' },
+    { key: 'hours', label: t('changeSummary.metrics.hours'), current: current.hours + current.workout_hours, previous: previous.hours + previous.workout_hours, format: v => `${fmtNum(v, 1)} h`, polarity: 'neutral' },
+    { key: 'workoutHours', label: t('changeSummary.metrics.workoutHours'), current: current.workout_hours, previous: previous.workout_hours, format: v => `${fmtNum(v, 1)} h`, polarity: 'neutral', isSubRow: true },
     { key: 'elevation', label: t('changeSummary.metrics.elevation'), current: current.elevation_m, previous: previous.elevation_m, format: v => `${fmtNum(v)} m`, polarity: 'neutral' },
     { key: 'speed', label: t('changeSummary.metrics.speed'), current: current.avg_speed_kmh, previous: previous.avg_speed_kmh, format: v => `${fmtNum(v, 1)} km/h`, polarity: 'higherIsBetter' },
     { key: 'hr', label: t('changeSummary.metrics.hr'), current: current.avg_hr, previous: previous.avg_hr, format: v => `${fmtNum(v)} bpm`, polarity: 'neutral' },
@@ -167,7 +171,7 @@ export function ChangeSummary() {
                 <tbody className="divide-y divide-border/50">
                   {buildRows(t, data.current, data.previous).map(row => (
                     <tr key={row.key}>
-                      <td className="px-4 py-2 font-medium">{row.label}</td>
+                      <td className={row.isSubRow ? 'pl-8 pr-4 py-2 text-muted-foreground' : 'px-4 py-2 font-medium'}>{row.label}</td>
                       <td className="px-4 py-2 text-right font-mono">{row.current !== null ? row.format(row.current) : '—'}</td>
                       <td className="px-4 py-2 text-right font-mono text-muted-foreground">{row.previous !== null ? row.format(row.previous) : '—'}</td>
                       <DeltaCell row={row} />

@@ -10,7 +10,7 @@ from typing import Literal
 from fastapi import APIRouter, Query
 
 from backend.database import db_connection
-from ._shared import RIDE_TYPES
+from ._shared import RIDE_TYPES, workout_totals
 from .best_by_distance import _best_by_distance_map
 from .pmc import performance_management_chart
 
@@ -187,6 +187,9 @@ def _ctl_on(pmc_days: list[dict], day: Date) -> float | None:
 def _window_summary(conn, window: tuple[Date, Date], pmc_days: list[dict]) -> dict:
     rides = _window_rides(conn, *window)
     summary = summarize_rides(rides)
+    workouts = workout_totals(conn, window[0].isoformat(), (window[1] + timedelta(days=1)).isoformat())
+    summary["workouts"] = workouts["count"]
+    summary["workout_hours"] = round(workouts["moving_s"] / 3600, 1)
     summary["start"] = window[0].isoformat()
     summary["end"] = window[1].isoformat()
     summary["ctl"] = _ctl_on(pmc_days, window[1])

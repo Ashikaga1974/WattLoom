@@ -633,7 +633,9 @@
       "Fri",
       "Sat",
       "Sun"
-    ]
+    ],
+    "workoutCount_one": "{{count}} workout",
+    "workoutCount_other": "{{count}} workouts"
   },
   "calories": {
     "bestYear": {
@@ -813,6 +815,10 @@
     "folderImportBanner": {
       "text": "Files from the sync folder that were not imported: {{number}}",
       "details": "View details"
+    },
+    "training": {
+      "countSplit": "Rides: {{rides}} · Workouts: {{workouts}}",
+      "hoursSplit": "Cycling: {{rides}} h · Workouts: {{workouts}} h"
     }
   },
   "dashboard": {
@@ -857,7 +863,7 @@
       "avgSpeed": "⌀ Speed",
       "elevation": "Elevation Gain",
       "hours": "Hours",
-      "movingTime": "Riding Time",
+      "movingTime": "Training Time",
       "noData": "No data available.",
       "openSettings": "Open settings and start import →",
       "totalDistance": "Total Distance"
@@ -1420,14 +1426,16 @@
       "metrics": {
         "rides": "Rides",
         "km": "Distance",
-        "hours": "Riding time",
+        "hours": "Training time",
         "elevation": "Elevation",
         "speed": "Avg speed",
         "hr": "Avg HR",
         "efficiency": "Efficiency (speed/HR)",
         "activeWeeks": "Active weeks",
         "ctl": "Fitness (CTL)",
-        "bestEffort": "Best {{km}} km"
+        "bestEffort": "Best {{km}} km",
+        "workouts": "Workouts",
+        "workoutHours": "of which workouts"
       },
       "insights": {
         "not_enough_rides": "Not enough rides for a statement – at least {{min}} per period are needed.",

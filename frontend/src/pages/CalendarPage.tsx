@@ -33,6 +33,11 @@ function colorClass(day: DayCell | null): string {
   return              'bg-primary hover:bg-primary/80';
 }
 
+// Workouts tragen nur ein UTC-Datum ("YYYY-MM-DD") → mittags parsen verhindert Tagsgrenzen-Probleme
+function workoutDate(w: OtherActivity): Date {
+  return new Date(w.date + 'T12:00:00Z');
+}
+
 function buildCalendar(year: number, activities: Activity[], workouts: OtherActivity[], monthsShort: string[]): {
   weeks: (DayCell | null)[][];
   monthLabels: MonthLabel[];
@@ -47,8 +52,7 @@ function buildCalendar(year: number, activities: Activity[], workouts: OtherActi
 
   const workoutsByDate = new Map<string, OtherActivity[]>();
   for (const w of workouts) {
-    // w.date ist UTC-Datum aus DB ("YYYY-MM-DD") → mittags parsen verhindert Tagsgrenzen-Probleme
-    const localKey = localDateStr(new Date(w.date + 'T12:00:00Z'));
+    const localKey = localDateStr(workoutDate(w));
     if (!workoutsByDate.has(localKey)) workoutsByDate.set(localKey, []);
     workoutsByDate.get(localKey)!.push(w);
   }
@@ -148,10 +152,11 @@ export default function CalendarPage() {
   }
 
   const { weeks, monthLabels } = buildCalendar(selectedYear, activities, workouts, monthsShort);
-  const activeDays = new Set(activities.map(a => {
+  const rideDays = activities.map(a => {
     const d = new Date(a.start_date.endsWith('Z') ? a.start_date : a.start_date + 'Z');
     return localDateStr(d);
-  })).size;
+  });
+  const activeDays = new Set([...rideDays, ...workouts.map(w => localDateStr(workoutDate(w)))]).size;
   const totalKm = activities.reduce((s, a) => s + a.distance_m / 1000, 0);
 
   return (
@@ -292,15 +297,19 @@ export default function CalendarPage() {
                   const d = new Date(a.start_date.endsWith('Z') ? a.start_date : a.start_date + 'Z');
                   return d.getMonth() === mo;
                 });
+                const moWorkouts = workouts.filter(w => workoutDate(w).getMonth() === mo);
                 const moKm = moActs.reduce((s, a) => s + a.distance_m / 1000, 0);
                 return (
-                  <div key={mo} className={`rounded-lg bg-muted/60 p-3 ${moActs.length === 0 ? 'opacity-40' : ''}`}>
+                  <div key={mo} className={`rounded-lg bg-muted/60 p-3 ${moActs.length + moWorkouts.length === 0 ? 'opacity-40' : ''}`}>
                     <p className="text-xs text-muted-foreground">{monthsFull[mo]}</p>
                     <p className="mt-0.5 text-lg font-bold">
                       {moActs.length > 0 ? Math.round(moKm) : '–'}
                       <span className="text-xs font-normal text-muted-foreground">{moActs.length > 0 ? ' km' : ''}</span>
                     </p>
                     <p className="text-xs text-muted-foreground">{t('rideCount', { count: moActs.length })}</p>
+                    {moWorkouts.length > 0 && (
+                      <p className="text-xs text-muted-foreground">{t('workoutCount', { count: moWorkouts.length })}</p>
+                    )}
                   </div>
                 );
               })}

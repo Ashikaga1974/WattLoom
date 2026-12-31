@@ -1,5 +1,5 @@
 from fastapi import APIRouter, Query
-from backend.api.analytics._shared import _effective_hr_max, estimate_recovery_hours
+from backend.api.analytics._shared import _effective_hr_max, estimate_recovery_hours, workout_totals, year_bounds
 from backend.api.errors import api_error
 from backend.api.zones import correction_pct_for_date, corrected_hr, get_hr_correction_settings
 from backend.cache import invalidate as invalidate_analytics_cache
@@ -74,7 +74,7 @@ def list_activities(
 
 @router.get("/stats")
 def overall_stats(year: int | None = None):
-    """Gesamtstatistiken über alle (oder jahresgefilterten) Rides."""
+    """Gesamtstatistiken über alle (oder jahresgefilterten) Rides; Workouts separat als Anzahl und Dauer."""
     filters = []
     params: list = []
     if year is not None:
@@ -102,11 +102,18 @@ def overall_stats(year: int | None = None):
             params,
         ).fetchone()
 
+        workouts = workout_totals(conn, *(year_bounds(year) if year is not None else ()))
+
         years = conn.execute(
             "SELECT DISTINCT strftime('%Y', start_date) AS y FROM activities WHERE strftime('%Y', start_date) >= '2000' ORDER BY y DESC"
         ).fetchall()
 
-    return {**dict(row), "available_years": [r["y"] for r in years]}
+    return {
+        **dict(row),
+        "total_workouts": workouts["count"],
+        "workout_moving_s": workouts["moving_s"],
+        "available_years": [r["y"] for r in years],
+    }
 
 
 @router.get("/weekly")
@@ -218,6 +225,7 @@ def list_other_activities(year: int = Query(None)):
                 id,
                 name,
                 strftime('%Y-%m-%d', start_date_local) AS date,
+                start_date_local,
                 sport_type,
                 moving_time_s,
                 calories,

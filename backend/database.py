@@ -1469,6 +1469,34 @@ def _migration_013_add_folder_import_translations(conn) -> None:
     _apply_translation_changes(conn, {}, _TRANSLATION_INSERTS_013)
 
 
+# Gesamtwerte zählen Workouts mit: neue Aufteilungs-Texte, aus "Fahrzeit" wird "Trainingszeit"
+_TRANSLATION_UPDATES_014 = {
+    ("de", "dashboard", "kpi.movingTime"): ("Fahrzeit", "Trainingszeit"),
+    ("de", "progress", "changeSummary.metrics.hours"): ("Fahrzeit", "Trainingszeit"),
+    ("en", "dashboard", "kpi.movingTime"): ("Riding Time", "Training Time"),
+    ("en", "progress", "changeSummary.metrics.hours"): ("Riding time", "Training time"),
+}
+_TRANSLATION_INSERTS_014 = {
+    ("de", "common", "training.countSplit"): "Radtouren: {{rides}} · Workouts: {{workouts}}",
+    ("de", "common", "training.hoursSplit"): "Radfahren: {{rides}} h · Workouts: {{workouts}} h",
+    ("de", "progress", "changeSummary.metrics.workouts"): "Workouts",
+    ("de", "progress", "changeSummary.metrics.workoutHours"): "davon Workouts",
+    ("de", "calendar", "workoutCount_one"): "{{count}} Workout",
+    ("de", "calendar", "workoutCount_other"): "{{count}} Workouts",
+    ("en", "common", "training.countSplit"): "Rides: {{rides}} · Workouts: {{workouts}}",
+    ("en", "common", "training.hoursSplit"): "Cycling: {{rides}} h · Workouts: {{workouts}} h",
+    ("en", "progress", "changeSummary.metrics.workouts"): "Workouts",
+    ("en", "progress", "changeSummary.metrics.workoutHours"): "of which workouts",
+    ("en", "calendar", "workoutCount_one"): "{{count}} workout",
+    ("en", "calendar", "workoutCount_other"): "{{count}} workouts",
+}
+
+
+def _migration_014_add_workout_totals_translations(conn) -> None:
+    """Legt die Texte für Gesamtwerte inkl. Workouts an und passt die Zeit-Beschriftungen an."""
+    _apply_translation_changes(conn, _TRANSLATION_UPDATES_014, _TRANSLATION_INSERTS_014)
+
+
 # Reihenfolge = Versionsnummer. Nur anhängen, nie umnummerieren oder entfernen – PRAGMA user_version
 # bestehender DBs zeigt auf diese Nummern.
 _MIGRATIONS = [
@@ -1485,6 +1513,7 @@ _MIGRATIONS = [
     (11, _migration_011_add_component_delete_confirmation),
     (12, _migration_012_add_update_check_translations),
     (13, _migration_013_add_folder_import_translations),
+    (14, _migration_014_add_workout_totals_translations),
 ]
 
 

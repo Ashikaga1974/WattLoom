@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { api, type ActivityStats, type Bike, type Activity, type WeeklyStats, type MonthlyStats, type WeeklyVolume, type PmcDay, type PrEvent } from '@/lib/api';
+import { api, type ActivityStats, type Bike, type Activity, type OtherActivity, type WeeklyStats, type MonthlyStats, type WeeklyVolume, type PmcDay, type PrEvent } from '@/lib/api';
 import { useConfig } from '@/lib/config-context';
 import { getMonthNames } from '@/lib/format';
 import { EmptyState } from '@/components/ui/empty-state';
@@ -25,6 +25,7 @@ export default function DashboardPage() {
   const [stats, setStats] = useState<ActivityStats | null>(null);
   const [bikes, setBikes] = useState<Bike[]>([]);
   const [recentActivities, setRecentActivities] = useState<Activity[]>([]);
+  const [workouts, setWorkouts] = useState<OtherActivity[]>([]);
   const [sparkData, setSparkData] = useState<(WeeklyStats | MonthlyStats)[]>([]);
   const [weeklyVol, setWeeklyVol] = useState<WeeklyVolume[]>([]);
   const [pmcCurrent, setPmcCurrent] = useState<PmcDay | null>(null);
@@ -72,6 +73,10 @@ export default function DashboardPage() {
   // PMC einmalig laden – unabhängig vom Jahresfilter
   useEffect(() => {
     api.pmc().then(d => setPmcCurrent(d.current)).catch(() => {});
+  }, []);
+  // Workouts für "Letzte Aktivitäten" einmalig laden – unabhängig vom Jahresfilter
+  useEffect(() => {
+    api.otherActivities().then(setWorkouts).catch(() => {});
   }, []);
   // Neue Bestzeiten einmalig laden – unabhängig vom Jahresfilter
   useEffect(() => {
@@ -162,7 +167,7 @@ export default function DashboardPage() {
 
       {/* ── Letzte Aktivitäten + Bikes ── */}
       <div className="grid md:grid-cols-2 gap-6">
-        <RecentActivitiesList activities={recentActivities} loading={loading} />
+        <RecentActivitiesList activities={recentActivities} workouts={workouts} loading={loading} />
         <BikesList bikes={bikes} loading={loading} />
       </div>
     </div>

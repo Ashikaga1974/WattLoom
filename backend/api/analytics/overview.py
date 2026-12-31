@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Query
 from backend.database import db_connection
 from backend.utils import MS_TO_KMH
-from ._shared import RIDE_TYPES
+from ._shared import RIDE_TYPES, workout_totals, year_bounds
 
 router = APIRouter(prefix="/analytics", tags=["analytics"])
 
@@ -308,10 +308,13 @@ def get_wrapped(year: int = None, tz_offset: int = Query(None, ge=-14, le=14)):
             ).fetchone()
 
         cur_totals = fetch_year_totals(year)
+        workouts = workout_totals(conn, *year_bounds(year))
         totals = {
             "rides": cur_totals["rides"] or 0,
             "distance_km": round(cur_totals["distance_km"] or 0, 1),
             "moving_hours": round(cur_totals["moving_hours"] or 0, 1),
+            "workouts": workouts["count"],
+            "workout_hours": round(workouts["moving_s"] / 3600, 1),
             "elevation_m": round(cur_totals["elevation_m"] or 0, 1),
             "calories": round(cur_totals["calories"] or 0, 1),
         }

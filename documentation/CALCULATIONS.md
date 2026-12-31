@@ -215,10 +215,13 @@ against it using the same distance-mark principle as the route comparison:
 *Source: `backend/api/analytics/period_comparison.py` → `period_comparison()`*
 
 Compares the last 30, 90 or 365 days with either the same days one year earlier (default,
-because cycling is strongly seasonal) or the same number of days right before. Rides only.
+because cycling is strongly seasonal) or the same number of days right before. Rides only, except for
+the two rows that include workouts.
 
 | Metric | Rule |
 |--------|------|
+| Workouts | number of entries in `other_activities` within the window |
+| Training time | moving time of rides + workouts; the workout share is shown separately |
 | Avg speed | total distance / total moving time – long rides weigh more than short ones |
 | Avg HR | time-weighted, rides with HR only |
 | Efficiency | speed of the rides with HR / avg HR × 100 – no beta-blocker correction (measured value) |
