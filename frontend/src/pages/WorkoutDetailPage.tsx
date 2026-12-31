@@ -42,7 +42,7 @@ function getSportConfig(sportType: string, t: TFunction<'common'>): SportConfig 
     heroCls: 'from-muted/30 to-muted/10',
     iconCls: 'text-muted-foreground',
   };
-  return { ...style, label: t(`sport.${sportType}`, { defaultValue: sportType }) };
+  return { ...style, label: t(`common:sport.${sportType}`, { defaultValue: sportType }) };
 }
 
 // ─── Intensitäts-Gauge ────────────────────────────────────────────────────────
@@ -297,12 +297,14 @@ function VerlaufChart({ history, currentId, t }: { history: WorkoutDetail['histo
 // ─── Haupt-Seite ──────────────────────────────────────────────────────────────
 
 export default function WorkoutDetailPage() {
-  const { t } = useTranslation(['workoutdetail', 'common']);
+  const { t } = useTranslation(['workoutdetail', 'common', 'activitydetail']);
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const [data, setData] = useState<WorkoutDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     if (!id) return;
@@ -340,6 +342,18 @@ export default function WorkoutDetailPage() {
     );
   }
 
+  async function handleDelete(workoutId: number) {
+    setDeleting(true);
+    try {
+      await api.deleteWorkout(workoutId);
+      navigate('/activities?tab=workouts');
+    } catch (e) {
+      setError(e instanceof Error ? e.message : t('activitydetail:errors.deleteFailed'));
+      setDeleting(false);
+      setConfirmDelete(false);
+    }
+  }
+
   const sport = getSportConfig(data.sport_type, t);
   const dt = fmtFullDate(data.start_date_local, t('dateTime.timeSuffix'));
   const kcalPerHour = data.calories && data.moving_time_s
@@ -353,12 +367,39 @@ export default function WorkoutDetailPage() {
   return (
     <div className="space-y-6">
       {/* Zurück */}
-      <button
-        onClick={() => navigate(-1)}
-        className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
-      >
-        <ArrowLeft size={14} /> {t('backButton')}
-      </button>
+      <div className="flex items-center justify-between">
+        <button
+          onClick={() => navigate(-1)}
+          className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
+        >
+          <ArrowLeft size={14} /> {t('backButton')}
+        </button>
+        {confirmDelete ? (
+          <span className="flex items-center gap-2">
+            <span className="text-xs text-muted-foreground">{t('activitydetail:header.confirmDeleteQuestion')}</span>
+            <button
+              onClick={() => handleDelete(data.id)}
+              disabled={deleting}
+              className="text-xs px-3 py-1 rounded-lg bg-destructive text-destructive-foreground hover:bg-destructive/80 transition-colors disabled:opacity-50"
+            >
+              {deleting ? t('activitydetail:header.deleting') : t('activitydetail:header.confirmDeleteYes')}
+            </button>
+            <button
+              onClick={() => setConfirmDelete(false)}
+              className="text-xs px-3 py-1 rounded-lg bg-muted text-muted-foreground hover:bg-muted/80 transition-colors"
+            >
+              {t('common:actions.cancel')}
+            </button>
+          </span>
+        ) : (
+          <button
+            onClick={() => setConfirmDelete(true)}
+            className="text-xs px-3 py-1 rounded-lg border border-destructive text-destructive hover:bg-destructive hover:text-destructive-foreground transition-colors"
+          >
+            {t('common:actions.delete')}
+          </button>
+        )}
+      </div>
 
       {/* Hero */}
       <Card className={cn('overflow-hidden shadow-sm bg-gradient-to-br', sport.heroCls)}>

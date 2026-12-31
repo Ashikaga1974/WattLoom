@@ -57,7 +57,7 @@ export default function ActivitiesPage() {
   const [searchParams] = useSearchParams();
   const bikeParam = searchParams.get('bike');
 
-  const [activeTab, setActiveTab] = useState<Tab>('rides');
+  const [activeTab, setActiveTab] = useState<Tab>(searchParams.get('tab') === 'workouts' ? 'workouts' : 'rides');
 
   // Radtouren
   const [activities, setActivities]   = useState<Activity[]>([]);
@@ -177,6 +177,19 @@ export default function ActivitiesPage() {
       await api.deleteActivity(id);
       setActivities(prev => prev.filter(a => a.id !== id));
       setTotal(prev => prev - 1);
+      setConfirmingId(null);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : t('errors.delete'));
+    } finally {
+      setDeletingId(null);
+    }
+  }
+
+  async function handleDeleteWorkout(id: number) {
+    setDeletingId(id);
+    try {
+      await api.deleteWorkout(id);
+      setWorkouts(prev => prev.filter(w => w.id !== id));
       setConfirmingId(null);
     } catch (e) {
       setError(e instanceof Error ? e.message : t('errors.delete'));
@@ -515,28 +528,29 @@ export default function ActivitiesPage() {
                     <th className="text-left px-4 py-3 font-medium text-muted-foreground text-xs uppercase tracking-wider">{t('table.sport')}</th>
                     <th className="text-right px-4 py-3 font-medium text-muted-foreground text-xs uppercase tracking-wider">{t('table.duration')}</th>
                     <th className="text-right px-4 py-3 font-medium text-muted-foreground text-xs uppercase tracking-wider">{t('table.kcal')}</th>
+                    <th className="px-4 py-3" />
                   </tr>
                 </thead>
                 <tbody>
                   {loadingWorkouts ? (
                     Array.from({ length: 8 }).map((_, i) => (
                       <tr key={i} className="border-b border-border/50">
-                        <td colSpan={5} className="px-4 py-3">
+                        <td colSpan={6} className="px-4 py-3">
                           <Skeleton className="h-4" style={{ width: `${50 + (i % 4) * 10}%` }} />
                         </td>
                       </tr>
                     ))
                   ) : workoutsSorted.length === 0 ? (
                     <tr>
-                      <td colSpan={5} className="px-4 py-10 text-center text-muted-foreground">
+                      <td colSpan={6} className="px-4 py-10 text-center text-muted-foreground">
                         {t('empty.workouts')}
                       </td>
                     </tr>
                   ) : (
-                    workoutsSorted.map((w, i) => {
+                    workoutsSorted.map(w => {
                       const sport = getSport(w.sport_type, t);
                       return (
-                        <tr key={i} onClick={() => navigate(`/workouts/${w.id}`)} className="border-b border-border/50 hover:bg-muted/30 transition-colors cursor-pointer">
+                        <tr key={w.id} onClick={() => navigate(`/workouts/${w.id}`)} className="border-b border-border/50 hover:bg-muted/30 transition-colors cursor-pointer">
                           <td className="px-4 py-3 whitespace-nowrap text-xs text-muted-foreground">
                             {fmtWorkoutDate(w.date)}
                           </td>
@@ -555,6 +569,33 @@ export default function ActivitiesPage() {
                             {w.calories != null
                               ? <span className={calColor(w.calories)}>{Math.round(w.calories)}</span>
                               : <span className="text-muted-foreground">–</span>}
+                          </td>
+                          <td className="px-4 py-3 text-right whitespace-nowrap" onClick={e => e.stopPropagation()}>
+                            {confirmingId === w.id ? (
+                              <span className="flex items-center justify-end gap-1">
+                                <button
+                                  onClick={() => handleDeleteWorkout(w.id)}
+                                  disabled={deletingId === w.id}
+                                  className="text-xs px-2 py-0.5 rounded bg-destructive text-destructive-foreground hover:bg-destructive/80 disabled:opacity-50"
+                                >
+                                  {deletingId === w.id ? '…' : t('actions.yes')}
+                                </button>
+                                <button
+                                  onClick={() => setConfirmingId(null)}
+                                  className="text-xs px-2 py-0.5 rounded bg-muted text-muted-foreground hover:bg-muted/80"
+                                >
+                                  {t('actions.no')}
+                                </button>
+                              </span>
+                            ) : (
+                              <button
+                                onClick={() => setConfirmingId(w.id)}
+                                className="text-muted-foreground/30 hover:text-destructive transition-colors p-1 rounded hover:bg-destructive/10"
+                                title={t('actions.delete')}
+                              >
+                                <Trash2 size={13} />
+                              </button>
+                            )}
                           </td>
                         </tr>
                       );

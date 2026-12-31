@@ -185,7 +185,7 @@ export default function CalendarPage() {
               ))}
               {tooltip.day.acts.length > 2 && <p className="text-muted-foreground">{t('moreCount', { count: tooltip.day.acts.length - 2 })}</p>}
               {tooltip.day.workouts.map((w, i) => (
-                <p key={i} className="text-slate-500">{t(`sport.${w.sport_type}`, { defaultValue: w.sport_type })}</p>
+                <p key={i} className="text-slate-500">{t(`common:sport.${w.sport_type}`, { defaultValue: w.sport_type })}</p>
               ))}
             </>
           )}

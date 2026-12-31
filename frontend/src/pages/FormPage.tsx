@@ -708,7 +708,7 @@ export default function FormPage() {
                   {hoverDay.other.map((o, i) => (
                     <div key={i} className="flex justify-between gap-4">
                       <span style={{ color: o.sport_type === 'strength_training' ? '#f59e0b' : '#a78bfa' }}>
-                        {t(`sport.${o.sport_type}`, { defaultValue: o.sport_type })}
+                        {t(`common:sport.${o.sport_type}`, { defaultValue: o.sport_type })}
                       </span>
                       <span className="text-foreground font-mono">{Math.round(o.moving_time_s / 60)} min</span>
                     </div>

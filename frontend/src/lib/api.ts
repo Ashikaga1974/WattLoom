@@ -883,6 +883,12 @@ export const api = {
       return r.json() as Promise<{ ok: boolean; deleted_id: number }>;
     }),
 
+  deleteWorkout: (id: number): Promise<{ ok: boolean; deleted_id: number }> =>
+    fetch(`${BASE}/activities/other/${id}`, { method: 'DELETE' }).then(r => {
+      if (!r.ok) return r.json().then(j => { throw new Error(errorMessage(j.detail, r.status)); });
+      return r.json() as Promise<{ ok: boolean; deleted_id: number }>;
+    }),
+
   weatherStatus: (): Promise<WeatherStatus> =>
     get('/weather/status'),
 

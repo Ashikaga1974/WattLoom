@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Workouts can now be deleted, both in the workout list and on the workout detail page (previously only rides)
+- Fixed: the workout detail page and the calendar and form tooltips showed the internal sport code (e.g. `strength_training`) instead of the translated name
+
 ## v1.6.1 – 2026-12-31
 
 - Automatic import: the Import page now lists the files WattLoom picked up from the `sync` folder and their result. A banner appears when a file could not be imported

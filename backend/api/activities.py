@@ -280,6 +280,18 @@ def get_other_activity(workout_id: int):
     }
 
 
+@router.delete("/other/{workout_id}")
+def delete_other_activity(workout_id: int):
+    """Löscht eine Workout-Einheit. Verknüpfte Tabellen gibt es nicht, und der Analytics-Cache
+    enthält nur Radtouren – daher anders als bei delete_activity() kein Aufräumen nötig."""
+    with db_connection() as conn:
+        affected = conn.execute("DELETE FROM other_activities WHERE id = ?", (workout_id,)).rowcount
+        if affected == 0:
+            raise api_error(404, "workout_not_found", "Workout not found")
+        conn.commit()
+    return {"ok": True, "deleted_id": workout_id}
+
+
 @router.get("/{activity_id}")
 def get_activity(activity_id: int):
     with db_connection() as conn:
