@@ -18,6 +18,7 @@ def import_single_tcx(conn: sqlite3.Connection, tcx_bytes: bytes, bike_id: str |
     """
     Importiert eine einzelne .tcx-Datei direkt in die DB.
     - Radtouren (Sport: biking/cycling) mit bike_id → activities.
+    - Sport leer: nur mit bike_id und Strecke/GPS    → activities.
     - Alles andere (inkl. Rad-Sport ohne bike_id)    → other_activities.
     Gibt {"activity_id": int, "name": str, "is_ride": bool} zurück.
     """
@@ -94,11 +95,14 @@ def import_single_tcx(conn: sqlite3.Connection, tcx_bytes: bytes, bike_id: str |
     ]
     max_cadence = max((v for v in max_cadence_vals if v is not None), default=None)
 
-    # Mi Fitness und ähnliche Apps setzen Sport="" – wenn bike_id übergeben wurde,
-    # ist das ein hinreichendes Signal dass es eine Radfahrt ist.
     # Ohne bike_id (Nutzerwahl "kein Rad" im Import-Dialog) fällt es auf den
     # Workout-Import unten, unabhängig vom erkannten Sport-Typ.
-    is_ride = bike_id is not None and (is_ride_sport(sport_lower) or sport_lower == "")
+    # Mi Fitness und ähnliche Apps setzen Sport="". Die bike_id allein beweist dann keine
+    # Radfahrt: Der Ordner-Watcher schickt immer das Standardrad mit, der Import-Dialog wählt
+    # eines vor. Deshalb muss die Datei zusätzlich Streckendaten enthalten.
+    is_ride = bike_id is not None and (
+        is_ride_sport(sport_lower) or (sport_lower == "" and _has_route_data(activity_el, total_distance))
+    )
 
     if is_ride:
         return _import_as_ride(
@@ -114,6 +118,11 @@ def import_single_tcx(conn: sqlite3.Connection, tcx_bytes: bytes, bike_id: str |
 
 
 # ── interne Helfer ────────────────────────────────────────────────────────────
+
+def _has_route_data(activity_el: etree._Element, total_distance: float | None) -> bool:
+    """True, wenn die Aktivität eine Distanz (> 0) oder GPS-Positionen enthält."""
+    return bool(total_distance) or bool(activity_el.xpath(".//ns:Trackpoint/ns:Position", namespaces=NS))
+
 
 def _import_as_ride(
     conn: sqlite3.Connection,

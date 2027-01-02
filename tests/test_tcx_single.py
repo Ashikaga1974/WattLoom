@@ -81,6 +81,32 @@ class TestSportRouting:
         assert row["sport_type"] == "strength_training"
 
 
+    def test_empty_sport_without_route_becomes_workout(self, db):
+        """Mi Fitness: Sport="" ohne Strecke ist trotz mitgeschicktem Standardrad kein Rad."""
+        result = import_single_tcx(db, _make_tcx("", distance_m=0), bike_id="test_bike")
+        assert result["is_ride"] is False
+        assert result["sport_type"] == "training"
+
+    def test_empty_sport_with_distance_is_ride(self, db):
+        result = import_single_tcx(db, _make_tcx(""), bike_id="test_bike")
+        assert result["is_ride"] is True
+
+    def test_empty_sport_with_gps_only_is_ride(self, db):
+        track = (
+            b"<Track><Trackpoint><Time>2024-01-15T08:00:00Z</Time><Position>"
+            b"<LatitudeDegrees>50.8</LatitudeDegrees><LongitudeDegrees>6.4</LongitudeDegrees>"
+            b"</Position></Trackpoint></Track></Lap>"
+        )
+        tcx = _make_tcx("", distance_m=0).replace(b"</Lap>", track)
+        result = import_single_tcx(db, tcx, bike_id="test_bike")
+        assert result["is_ride"] is True
+
+    def test_biking_without_distance_stays_ride(self, db):
+        """Ausdrücklicher Rad-Sport (z.B. Rollentrainer) braucht keine Streckendaten."""
+        result = import_single_tcx(db, _make_tcx("Biking", distance_m=0), bike_id="test_bike")
+        assert result["is_ride"] is True
+
+
 # ── Gespeicherte Felder ───────────────────────────────────────────────────────
 
 class TestStoredFields:
