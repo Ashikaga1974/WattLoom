@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.7.1 – 2027-01-02
+
+- Fixed: TCX files without a sport type (e.g. from Mi Fitness) were imported as rides even when they contained no route, for example a cross-training session picked up from the `sync` folder. Without distance or GPS data they are now imported as workouts
+
 ## v1.7.0 – 2026-12-31
 
 - Totals now include workouts: number of activities and training time on the dashboard, active days and monthly overview in the calendar, training time in the period comparison and the year in review – each split into rides and workouts. Distance, elevation, speed and averages remain ride-only
